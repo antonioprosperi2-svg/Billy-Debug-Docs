@@ -25,10 +25,10 @@ Billy-Debug-Docs/
     └── livell1json.html     Tiled JSON map and BeeTilemapLoader
 ```
 
-`billy-debug-home.html` is the welcome page: a sticky top navigation bar, origin story, interactive RPG-style intro, and a map of the seven source-file guides. The files in `src/` are reserved for those guides and will be written one by one.
+`billy-debug-home.html` is the welcome page: a fixed top navigation bar, origin story, interactive RPG-style intro, and a map of the seven source-file guides. The files in `src/` are reserved for those guides and will be written one by one.
 
 ## How to publish
 
 1. Open the matching `billydebug` post on beeenginejs.com.
 2. Paste the full contents of the HTML file into one Custom HTML block.
-3. Keep the WordPress theme header and footer; the snippet styles only its own `bd-` classes.
+3. The snippet hides the GeneratePress site header and entry title on `single-billydebug` pages, then pins its own fixed top bar to the viewport. The theme footer can stay.
