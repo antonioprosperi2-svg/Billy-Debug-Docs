@@ -1,6 +1,6 @@
 <!-- Billy Debug home: paste this whole file into one Custom HTML block.
      WordPress custom post type: billydebug. No html/head/body tags. -->
-<section class="bd-doc-root" lang="it">
+<section class="bd-doc-root" id="bd-top" lang="it">
 <style>
   .bd-doc-root {
     --bd-bg: #07111a;
@@ -23,10 +23,8 @@
     isolation: isolate;
     width: 100%;
     max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
+    margin: 0;
     padding: 0 0 3.5rem;
-    overflow-x: clip;
     color: var(--bd-text);
     font-family: var(--bd-font);
     font-size: 1.0625rem;
@@ -132,8 +130,87 @@
     text-transform: uppercase;
   }
 
+  .bd-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin: 0;
+    padding: 0;
+    background: rgba(7, 17, 26, 0.82);
+    border-bottom: 1px solid rgba(46, 230, 166, 0.55);
+    box-shadow: 0 1px 0 rgba(56, 189, 248, 0.35), 0 10px 24px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .bd-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.2rem;
+    width: min(var(--bd-max), calc(100% - 2rem));
+    min-height: 3.6rem;
+    margin: 0 auto;
+    padding: 0.45rem 0;
+  }
+
+  .bd-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 0.28rem 0.7rem;
+    color: #07111a;
+    background: var(--bd-yellow);
+    border-radius: 999px;
+    font-family: var(--bd-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .bd-doc-root a.bd-nav-brand,
+  .bd-doc-root a.bd-nav-brand:hover {
+    color: #07111a;
+    text-decoration: none;
+  }
+
+  .bd-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bd-nav-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.7rem;
+    color: var(--bd-text);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .bd-doc-root .bd-nav-links a {
+    color: var(--bd-text);
+  }
+
+  .bd-doc-root .bd-nav-links a:hover,
+  .bd-doc-root .bd-nav-links a:focus-visible {
+    color: var(--bd-yellow);
+    background: rgba(250, 204, 21, 0.08);
+  }
+
   .bd-hero {
-    padding: 1.6rem 0 2.4rem;
+    padding: 1.05rem 0 2.4rem;
   }
 
   .bd-hero-copy {
@@ -315,7 +392,13 @@
 
   .bd-section {
     padding: 2.6rem 0 0.4rem;
-    scroll-margin-top: 1.4rem;
+    scroll-margin-top: 72px;
+  }
+
+  #bd-story,
+  #bd-docs-map,
+  #bd-top {
+    scroll-margin-top: 72px;
   }
 
   .bd-section h2 {
@@ -516,6 +599,28 @@
   }
 
   @media (max-width: 760px) {
+    .bd-nav-inner {
+      flex-wrap: wrap;
+      align-items: flex-start;
+      padding: 0.55rem 0 0.6rem;
+    }
+
+    .bd-nav-links {
+      flex: 1 1 100%;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bd-section,
+    #bd-story,
+    #bd-docs-map,
+    #bd-top {
+      scroll-margin-top: 112px;
+    }
+
     .bd-stage {
       aspect-ratio: auto;
       min-height: 39rem;
@@ -560,6 +665,19 @@
     }
   }
 </style>
+
+  <nav class="bd-nav" aria-label="Navigazione Billy Debug">
+    <div class="bd-nav-inner">
+      <a class="bd-nav-brand" href="#bd-top">Billy Debug</a>
+      <ul class="bd-nav-links">
+        <li><a href="#bd-top">Home</a></li>
+        <li><a href="#bd-story">Storia</a></li>
+        <li><a href="#bd-docs-map">Documentazione</a></li>
+        <li><a href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank" rel="noopener">Gioca alla Demo</a></li>
+        <li><a href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <header class="bd-hero">
     <div class="bd-hero-copy">
