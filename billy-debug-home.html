@@ -1,762 +1,787 @@
 <!-- Billy Debug home: paste this whole file into one Custom HTML block.
      WordPress custom post type: billydebug. No html/head/body tags. -->
 <section class="bd-doc-root" id="bd-top" lang="it">
-<style>
-  .bd-doc-root {
-    --bd-bg: #07111a;
-    --bd-panel: #0d1b26;
-    --bd-emerald: #2ee6a6;
-    --bd-cyan: #38bdf8;
-    --bd-yellow: #facc15;
-    --bd-red: #ef4444;
-    --bd-text: #e6f4f1;
-    --bd-muted: #9ec4bc;
-    --bd-line: rgba(46, 230, 166, 0.28);
-    --bd-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    --bd-radius: 18px;
-    --bd-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-    --bd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
-    --bd-max: 72rem;
-    --bd-topbar-h: 3.5rem;
-
-    box-sizing: border-box;
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-    margin: 0;
-    margin-top: 0;
-    padding: 0 0 3.5rem;
-    padding-top: calc(var(--bd-topbar-h) + 1.5rem);
-    color: var(--bd-text);
-    font-family: var(--bd-font);
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    background-color: var(--bd-bg);
-    background-image:
-      radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
-      radial-gradient(ellipse at 90% 12%, rgba(46, 230, 166, 0.1), transparent 38%),
-      linear-gradient(180deg, #0a1824 0%, var(--bd-bg) 28%, #061018 100%);
-  }
-
-  .bd-doc-root *,
-  .bd-doc-root *::before,
-  .bd-doc-root *::after {
-    box-sizing: border-box;
-  }
-
-  .bd-doc-root h1,
-  .bd-doc-root h2,
-  .bd-doc-root h3,
-  .bd-doc-root p,
-  .bd-doc-root ul,
-  .bd-doc-root ol,
-  .bd-doc-root figure {
-    margin: 0;
-  }
-
-  .bd-doc-root a {
-    color: var(--bd-cyan);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-
-  .bd-doc-root a:hover {
-    color: var(--bd-emerald);
-  }
-
-  .bd-doc-root a:focus-visible,
-  .bd-doc-root button:focus-visible {
-    outline: 3px solid var(--bd-yellow);
-    outline-offset: 3px;
-  }
-
-  .bd-doc-root img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .bd-doc-root a.bd-choice,
-  .bd-doc-root a.bd-btn {
-    text-decoration: none;
-  }
-
-  .bd-doc-root a.bd-choice {
-    color: var(--bd-text);
-  }
-
-  .bd-doc-root a.bd-choice:hover,
-  .bd-doc-root a.bd-choice:focus-visible {
-    color: var(--bd-yellow);
-  }
-
-  .bd-doc-root a.bd-btn-play,
-  .bd-doc-root a.bd-btn-play:hover {
-    color: #07111a;
-  }
-
-  .bd-doc-root a.bd-btn-git {
-    color: var(--bd-text);
-  }
-
-  .bd-doc-root a.bd-btn-git:hover {
-    color: var(--bd-cyan);
-  }
-
-  .bd-doc-root a.bd-btn-site,
-  .bd-doc-root a.bd-btn-site:hover {
-    color: #07111a;
-  }
-
-  body.single-billydebug {
-    overflow-x: clip;
-  }
-
-  body.single-billydebug .site-header,
-  body.single-billydebug .entry-header {
-    display: none;
-  }
-
-  body.single-billydebug .inside-article,
-  body.single-billydebug .entry-content {
-    padding-top: 0 !important;
-    margin-top: 0 !important;
-  }
-
-  .bd-doc-root code {
-    font-family: var(--bd-mono);
-    font-size: 0.92em;
-    color: var(--bd-emerald);
-    background: rgba(13, 27, 38, 0.9);
-    border: 1px solid var(--bd-line);
-    border-radius: 6px;
-    padding: 0.08em 0.38em;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .bd-wrap {
-    width: min(var(--bd-max), calc(100% - 2rem));
-    max-width: 100%;
-    margin: 0 auto;
-  }
-
-  .bd-kicker {
-    margin: 0 0 0.45rem;
-    color: var(--bd-emerald);
-    font-family: var(--bd-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .bd-topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    max-width: 100%;
-    height: var(--bd-topbar-h);
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    margin: 0;
-    padding: 0 1.25rem;
-    background: rgba(7, 17, 26, 0.82);
-    border-bottom: 1px solid rgba(46, 230, 166, 0.55);
-    box-shadow: 0 1px 0 rgba(56, 189, 248, 0.35), 0 10px 24px rgba(0, 0, 0, 0.28);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-
-  body.admin-bar .bd-topbar {
-    top: 32px;
-  }
-
-  .bd-doc-root [id] {
-    scroll-margin-top: calc(var(--bd-topbar-h) + 0.75rem);
-  }
-
-  body.admin-bar .bd-doc-root [id] {
-    scroll-margin-top: calc(var(--bd-topbar-h) + 32px + 0.75rem);
-  }
-
-  .bd-topbar-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem 1.2rem;
-    width: 100%;
-    max-width: var(--bd-max);
-    height: 100%;
-    margin: 0 auto;
-    padding: 0;
-  }
-
-  .bd-topbar-brand {
-    display: inline-flex;
-    align-items: center;
-    flex: 0 0 auto;
-    padding: 0.28rem 0.7rem;
-    color: #07111a;
-    background: var(--bd-yellow);
-    border-radius: 999px;
-    font-family: var(--bd-mono);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .bd-doc-root a.bd-topbar-brand,
-  .bd-doc-root a.bd-topbar-brand:hover {
-    color: #07111a;
-    text-decoration: none;
-  }
-
-  .bd-topbar-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.35rem 0.15rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .bd-topbar-links a {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.38rem 0.7rem;
-    color: var(--bd-text);
-    border-radius: 999px;
-    font-size: 0.92rem;
-    font-weight: 650;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .bd-doc-root .bd-topbar-links a {
-    color: var(--bd-text);
-  }
-
-  .bd-doc-root .bd-topbar-links a:hover,
-  .bd-doc-root .bd-topbar-links a:focus-visible {
-    color: var(--bd-yellow);
-    background: rgba(250, 204, 21, 0.08);
-  }
-
-  .bd-hero {
-    padding: 0 0 2.4rem;
-  }
-
-  .bd-hero-copy {
-    width: min(var(--bd-max), calc(100% - 2rem));
-    margin: 0 auto 1.15rem;
-  }
-
-  .bd-title {
-    color: var(--bd-yellow);
-    font-size: clamp(2rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    text-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
-  }
-
-  .bd-lead {
-    margin-top: 0.7rem;
-    max-width: 42rem;
-    color: var(--bd-muted);
-    font-size: 1.08rem;
-  }
-
-  .bd-stage {
-    position: relative;
-    width: min(var(--bd-max), calc(100% - 2rem));
-    margin: 0 auto;
-    aspect-ratio: 16 / 9;
-    min-height: 38rem;
-    overflow: hidden;
-    border: 1px solid var(--bd-line);
-    border-radius: 22px;
-    box-shadow: var(--bd-shadow), 0 0 0 1px rgba(56, 189, 248, 0.08) inset;
-    background-color: #07111a;
-    background-image:
-      linear-gradient(rgba(46, 230, 166, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-      radial-gradient(circle at 18% 78%, rgba(46, 230, 166, 0.16), transparent 28%),
-      radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.14), transparent 26%),
-      linear-gradient(180deg, #0b1c2a 0%, #07111a 100%);
-    background-size: 28px 28px, 28px 28px, auto, auto, auto;
-  }
-
-  .bd-doc-root .bd-stage-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: center 62%;
-  }
-
-  .bd-stage-bg.bd-is-missing {
-    display: none;
-  }
-
-  .bd-stage-shade {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(7, 17, 26, 0.18) 0%, rgba(7, 17, 26, 0.08) 36%, rgba(7, 17, 26, 0.62) 70%, rgba(7, 17, 26, 0.9) 100%),
-      linear-gradient(90deg, rgba(7, 17, 26, 0.42) 0%, transparent 42%);
-    pointer-events: none;
-  }
-
-  .bd-billy-wrap {
-    position: absolute;
-    left: clamp(0.8rem, 5vw, 3.4rem);
-    bottom: 16.5rem;
-    z-index: 2;
-    width: clamp(8.6rem, 20vw, 13.2rem);
-    height: clamp(8.6rem, 20vw, 13.2rem);
-    animation: bd-float 2.6s ease-in-out infinite;
-    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55));
-  }
-
-  .bd-billy {
-    width: 100%;
-    height: 100%;
-    background-image: url("https://antonioprosperi2-svg.github.io/Billy-Debug/assets/billy.png");
-    background-repeat: no-repeat;
-    background-size: 400% 400%;
-    background-position: 0 0;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    animation: bd-idle 0.72s steps(4) infinite;
-  }
-
-  .bd-billy.bd-is-missing {
-    background-image: none;
-  }
-
-  .bd-dialogue {
-    position: absolute;
-    left: 0.85rem;
-    right: 0.85rem;
-    bottom: 0.85rem;
-    z-index: 3;
-    padding: 1.15rem 1.15rem 1rem;
-    background: linear-gradient(180deg, rgba(13, 27, 38, 0.94), rgba(7, 17, 26, 0.96));
-    border: 3px solid var(--bd-cyan);
-    border-radius: 14px;
-    box-shadow:
-      0 0 0 3px #07111a,
-      0 0 0 6px rgba(46, 230, 166, 0.55),
-      0 12px 28px rgba(0, 0, 0, 0.45);
-  }
-
-  .bd-nameplate {
-    position: absolute;
-    top: -0.85rem;
-    left: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.18rem 0.7rem;
-    color: #07111a;
-    background: var(--bd-yellow);
-    border: 2px solid #07111a;
-    border-radius: 999px;
-    font-family: var(--bd-mono);
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-  }
-
-  .bd-dialogue-text {
-    margin: 0.35rem 0 0.85rem;
-    color: var(--bd-text);
-    font-size: clamp(0.95rem, 1.7vw, 1.08rem);
-    line-height: 1.55;
-    min-height: 0;
-  }
-
-  .bd-choices {
-    display: grid;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .bd-choice {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    width: 100%;
-    margin: 0;
-    padding: 0.48rem 0.7rem;
-    color: var(--bd-text);
-    background: rgba(7, 17, 26, 0.55);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    border-radius: 10px;
-    font: inherit;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .bd-choice:hover,
-  .bd-choice:focus-visible {
-    color: var(--bd-yellow);
-    background: rgba(250, 204, 21, 0.08);
-    border-color: var(--bd-yellow);
-  }
-
-  .bd-choice-mark {
-    flex: 0 0 1rem;
-    color: transparent;
-    font-size: 0.95rem;
-    line-height: 1;
-  }
-
-  .bd-choice:hover .bd-choice-mark,
-  .bd-choice:focus-visible .bd-choice-mark,
-  .bd-choice.bd-is-active .bd-choice-mark {
-    color: var(--bd-yellow);
-  }
-
-  .bd-section {
-    padding: 2.6rem 0 0.4rem;
-  }
-
-  .bd-section h2 {
-    color: var(--bd-yellow);
-    font-size: clamp(1.55rem, 3vw, 2.15rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .bd-section h3 {
-    color: var(--bd-emerald);
-    font-size: 1.12rem;
-    line-height: 1.35;
-  }
-
-  .bd-prose {
-    display: grid;
-    gap: 1rem;
-    margin-top: 1rem;
-    max-width: 48rem;
-    color: var(--bd-text);
-  }
-
-  .bd-prose p {
-    color: var(--bd-text);
-  }
-
-  .bd-note {
-    margin-top: 1.2rem;
-    padding: 0.95rem 1.05rem;
-    color: var(--bd-text);
-    background: var(--bd-panel);
-    border-left: 4px solid var(--bd-emerald);
-    border-radius: 0 12px 12px 0;
-  }
-
-  .bd-map-intro {
-    margin-top: 0.85rem;
-    max-width: 46rem;
-    color: var(--bd-muted);
-  }
-
-  .bd-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1.35rem;
-  }
-
-  .bd-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    min-width: 0;
-    max-width: 100%;
-    min-height: 100%;
-    padding: 1.05rem 1.05rem 1.15rem;
-    background: linear-gradient(180deg, rgba(13, 27, 38, 0.96), rgba(9, 20, 30, 0.96));
-    border: 1px solid var(--bd-line);
-    border-radius: var(--bd-radius);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  }
-
-  .bd-card:hover {
-    border-color: rgba(56, 189, 248, 0.55);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(46, 230, 166, 0.18);
-  }
-
-  .bd-card-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.45rem 0.7rem;
-  }
-
-  .bd-file {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    color: var(--bd-cyan);
-    font-family: var(--bd-mono);
-    font-size: 0.86rem;
-  }
-
-  .bd-badge {
-    flex: 0 0 auto;
-    padding: 0.16rem 0.5rem;
-    color: #07111a;
-    background: var(--bd-yellow);
-    border-radius: 999px;
-    font-family: var(--bd-mono);
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .bd-card p {
-    color: var(--bd-muted);
-    font-size: 0.98rem;
-  }
-
-  .bd-cta {
-    margin-top: 2.8rem;
-    padding: 1.4rem 0 0.2rem;
-  }
-
-  .bd-cta-box {
-    display: grid;
-    gap: 1rem;
-    max-width: 100%;
-    padding: 1.3rem 1.25rem;
-    background:
-      radial-gradient(circle at 100% 0%, rgba(239, 68, 68, 0.12), transparent 32%),
-      var(--bd-panel);
-    border: 1px solid var(--bd-line);
-    border-radius: 20px;
-  }
-
-  .bd-cta-box h2 {
-    color: var(--bd-yellow);
-    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
-  }
-
-  .bd-cta-box p {
-    color: var(--bd-muted);
-  }
-
-  .bd-cta-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-  }
-
-  .bd-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    max-width: 100%;
-    min-height: 2.7rem;
-    padding: 0.55rem 1rem;
-    border-radius: 999px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .bd-btn-play {
-    color: #07111a;
-    background: var(--bd-emerald);
-  }
-
-  .bd-btn-play:hover {
-    color: #07111a;
-    background: #5cf0bb;
-  }
-
-  .bd-btn-git {
-    color: var(--bd-text);
-    background: transparent;
-    border: 1px solid var(--bd-cyan);
-  }
-
-  .bd-btn-git:hover {
-    color: var(--bd-cyan);
-    background: rgba(56, 189, 248, 0.08);
-  }
-
-  .bd-btn-site {
-    color: #07111a;
-    background: var(--bd-yellow);
-  }
-
-  .bd-btn-site:hover {
-    color: #07111a;
-    background: #fde047;
-  }
-
-  .bd-sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  @keyframes bd-float {
-    0%,
-    100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  @keyframes bd-idle {
-    from { background-position: 0 0; }
-    to { background-position: 133.333% 0; }
-  }
-
-  @media (max-width: 980px) {
-    .bd-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 782px) {
-    body.admin-bar .bd-topbar {
-      top: 46px;
-    }
-
-    body.admin-bar .bd-doc-root [id] {
-      scroll-margin-top: calc(var(--bd-topbar-h) + 46px + 0.75rem);
-    }
-  }
-
-  @media (max-width: 720px) {
+  <style>
     .bd-doc-root {
-      padding-top: 8rem;
+      --bd-bg: #07111a;
+      --bd-panel: #0d1b26;
+      --bd-emerald: #2ee6a6;
+      --bd-cyan: #38bdf8;
+      --bd-yellow: #facc15;
+      --bd-red: #ef4444;
+      --bd-text: #e6f4f1;
+      --bd-muted: #9ec4bc;
+      --bd-line: rgba(46, 230, 166, 0.28);
+      --bd-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --bd-radius: 18px;
+      --bd-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+      --bd-max: 72rem;
+      --bd-topbar-h: 3.5rem;
+
+      box-sizing: border-box;
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      margin-top: 0;
+      padding: 0 0 3.5rem;
+      padding-top: calc(var(--bd-topbar-h) + 1.5rem);
+      color: var(--bd-text);
+      font-family: var(--bd-font);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      background-color: var(--bd-bg);
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(ellipse at 90% 12%, rgba(46, 230, 166, 0.1), transparent 38%),
+        linear-gradient(180deg, #0a1824 0%, var(--bd-bg) 28%, #061018 100%);
     }
 
-    .bd-doc-root [id] {
-      scroll-margin-top: 8.5rem;
+    .bd-doc-root *,
+    .bd-doc-root *::before,
+    .bd-doc-root *::after {
+      box-sizing: border-box;
     }
 
-    body.admin-bar .bd-doc-root {
-      padding-top: calc(8rem + 46px);
+    .bd-doc-root h1,
+    .bd-doc-root h2,
+    .bd-doc-root h3,
+    .bd-doc-root p,
+    .bd-doc-root ul,
+    .bd-doc-root ol,
+    .bd-doc-root figure {
+      margin: 0;
     }
 
-    body.admin-bar .bd-doc-root [id] {
-      scroll-margin-top: calc(8.5rem + 46px);
+    .bd-doc-root a {
+      color: var(--bd-cyan);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    .bd-doc-root a:hover {
+      color: var(--bd-emerald);
+    }
+
+    .bd-doc-root a:focus-visible,
+    .bd-doc-root button:focus-visible {
+      outline: 3px solid var(--bd-yellow);
+      outline-offset: 3px;
+    }
+
+    .bd-doc-root img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bd-doc-root a.bd-choice,
+    .bd-doc-root a.bd-btn {
+      text-decoration: none;
+    }
+
+    .bd-doc-root a.bd-choice {
+      color: var(--bd-text);
+    }
+
+    .bd-doc-root a.bd-choice:hover,
+    .bd-doc-root a.bd-choice:focus-visible {
+      color: var(--bd-yellow);
+    }
+
+    .bd-doc-root a.bd-btn-play,
+    .bd-doc-root a.bd-btn-play:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-btn-git {
+      color: var(--bd-text);
+    }
+
+    .bd-doc-root a.bd-btn-git:hover {
+      color: var(--bd-cyan);
+    }
+
+    .bd-doc-root a.bd-btn-site,
+    .bd-doc-root a.bd-btn-site:hover {
+      color: #07111a;
+    }
+
+    body.single-billydebug {
+      overflow-x: clip;
+    }
+
+    body.single-billydebug .site-header,
+    body.single-billydebug .entry-header {
+      display: none;
+    }
+
+    body.single-billydebug .inside-article,
+    body.single-billydebug .entry-content {
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+
+    .bd-doc-root code {
+      font-family: var(--bd-mono);
+      font-size: 0.92em;
+      color: var(--bd-emerald);
+      background: rgba(13, 27, 38, 0.9);
+      border: 1px solid var(--bd-line);
+      border-radius: 6px;
+      padding: 0.08em 0.38em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .bd-wrap {
+      width: min(var(--bd-max), calc(100% - 2rem));
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .bd-kicker {
+      margin: 0 0 0.45rem;
+      color: var(--bd-emerald);
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
 
     .bd-topbar {
-      height: auto;
-      padding: 0.5rem 0.75rem;
-      flex-wrap: wrap;
-      gap: 0.35rem 0.65rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      max-width: 100%;
+      height: var(--bd-topbar-h);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0 1.25rem;
+      background: rgba(7, 17, 26, 0.82);
+      border-bottom: 1px solid rgba(46, 230, 166, 0.55);
+      box-shadow: 0 1px 0 rgba(56, 189, 248, 0.35), 0 10px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    body.admin-bar .bd-topbar {
+      top: 32px;
+    }
+
+    .bd-doc-root [id] {
+      scroll-margin-top: calc(var(--bd-topbar-h) + 0.75rem);
+    }
+
+    body.admin-bar .bd-doc-root [id] {
+      scroll-margin-top: calc(var(--bd-topbar-h) + 32px + 0.75rem);
     }
 
     .bd-topbar-inner {
-      flex-wrap: wrap;
+      display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 0.35rem 0.65rem;
-      height: auto;
+      justify-content: space-between;
+      gap: 0.85rem 1.2rem;
+      width: 100%;
+      max-width: var(--bd-max);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0;
     }
 
     .bd-topbar-brand {
-      font-size: 0.7rem;
-      padding: 0.22rem 0.58rem;
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      padding: 0.28rem 0.7rem;
+      color: #07111a;
+      background: var(--bd-yellow);
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .bd-doc-root a.bd-topbar-brand,
+    .bd-doc-root a.bd-topbar-brand:hover {
+      color: #07111a;
+      text-decoration: none;
     }
 
     .bd-topbar-links {
-      flex: 1 1 100%;
+      display: flex;
       flex-wrap: wrap;
-      justify-content: flex-start;
-      gap: 0.18rem 0.08rem;
-      overflow: visible;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem 0.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     .bd-topbar-links a {
-      padding: 0.24rem 0.34rem;
-      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.7rem;
+      color: var(--bd-text);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .bd-doc-root .bd-topbar-links a {
+      color: var(--bd-text);
+    }
+
+    .bd-doc-root .bd-topbar-links a:hover,
+    .bd-doc-root .bd-topbar-links a:focus-visible {
+      color: var(--bd-yellow);
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .bd-hero {
+      padding: 0 0 2.4rem;
+    }
+
+    .bd-hero-copy {
+      width: min(var(--bd-max), calc(100% - 2rem));
+      margin: 0 auto 1.15rem;
+    }
+
+    .bd-title {
+      color: var(--bd-yellow);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
+    }
+
+    .bd-lead {
+      margin-top: 0.7rem;
+      max-width: 42rem;
+      color: var(--bd-muted);
+      font-size: 1.08rem;
     }
 
     .bd-stage {
-      display: flex;
-      flex-direction: column;
-      height: auto;
-      min-height: 0;
-      aspect-ratio: auto;
+      position: relative;
+      width: min(var(--bd-max), calc(100% - 2rem));
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      min-height: 38rem;
+      overflow: hidden;
+      border: 1px solid var(--bd-line);
+      border-radius: 22px;
+      box-shadow: var(--bd-shadow), 0 0 0 1px rgba(56, 189, 248, 0.08) inset;
+      background-color: #07111a;
+      background-image:
+        linear-gradient(rgba(46, 230, 166, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at 18% 78%, rgba(46, 230, 166, 0.16), transparent 28%),
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.14), transparent 26%),
+        linear-gradient(180deg, #0b1c2a 0%, #07111a 100%);
+      background-size: 28px 28px, 28px 28px, auto, auto, auto;
+    }
+
+    .bd-doc-root .bd-stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center 62%;
+    }
+
+    .bd-stage-bg.bd-is-missing {
+      display: none;
+    }
+
+    .bd-stage-shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 17, 26, 0.18) 0%, rgba(7, 17, 26, 0.08) 36%, rgba(7, 17, 26, 0.62) 70%, rgba(7, 17, 26, 0.9) 100%),
+        linear-gradient(90deg, rgba(7, 17, 26, 0.42) 0%, transparent 42%);
+      pointer-events: none;
     }
 
     .bd-billy-wrap {
-      position: relative;
-      left: auto;
-      bottom: auto;
+      position: absolute;
+      left: clamp(0.8rem, 5vw, 3.4rem);
+      bottom: 16.5rem;
       z-index: 2;
-      width: 9.2rem;
-      height: 9.2rem;
-      margin: 1.35rem auto 0.35rem;
-      transform: none;
+      width: clamp(8.6rem, 20vw, 13.2rem);
+      height: clamp(8.6rem, 20vw, 13.2rem);
       animation: bd-float 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55));
+    }
+
+    .bd-billy {
+      width: 100%;
+      height: 100%;
+      background-image: url("https://antonioprosperi2-svg.github.io/Billy-Debug/assets/billy.png");
+      background-repeat: no-repeat;
+      background-size: 400% 400%;
+      background-position: 0 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      animation: bd-idle 0.72s steps(4) infinite;
+    }
+
+    .bd-billy.bd-is-missing {
+      background-image: none;
     }
 
     .bd-dialogue {
-      position: relative;
-      left: auto;
-      right: auto;
-      bottom: auto;
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.85rem;
       z-index: 3;
-      margin: 0.95rem 0.7rem 0.8rem;
-      padding: 1.25rem 0.9rem 0.95rem;
+      padding: 1.15rem 1.15rem 1rem;
+      background: linear-gradient(180deg, rgba(13, 27, 38, 0.94), rgba(7, 17, 26, 0.96));
+      border: 3px solid var(--bd-cyan);
+      border-radius: 14px;
+      box-shadow:
+        0 0 0 3px #07111a,
+        0 0 0 6px rgba(46, 230, 166, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .bd-nameplate {
+      position: absolute;
+      top: -0.85rem;
+      left: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.18rem 0.7rem;
+      color: #07111a;
+      background: var(--bd-yellow);
+      border: 2px solid #07111a;
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
     }
 
     .bd-dialogue-text {
+      margin: 0.35rem 0 0.85rem;
+      color: var(--bd-text);
+      font-size: clamp(0.95rem, 1.7vw, 1.08rem);
+      line-height: 1.55;
       min-height: 0;
-      font-size: 0.95rem;
     }
 
-    .bd-cta-links {
-      flex-direction: column;
+    .bd-choices {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .bd-btn {
+    .bd-choice {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
       width: 100%;
-      justify-content: center;
-      text-align: center;
+      margin: 0;
+      padding: 0.48rem 0.7rem;
+      color: var(--bd-text);
+      background: rgba(7, 17, 26, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      font: inherit;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .bd-choice:hover,
+    .bd-choice:focus-visible {
+      color: var(--bd-yellow);
+      background: rgba(250, 204, 21, 0.08);
+      border-color: var(--bd-yellow);
+    }
+
+    .bd-choice-mark {
+      flex: 0 0 1rem;
+      color: transparent;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .bd-choice:hover .bd-choice-mark,
+    .bd-choice:focus-visible .bd-choice-mark,
+    .bd-choice.bd-is-active .bd-choice-mark {
+      color: var(--bd-yellow);
+    }
+
+    .bd-section {
+      padding: 2.6rem 0 0.4rem;
+    }
+
+    .bd-section h2 {
+      color: var(--bd-yellow);
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-section h3 {
+      color: var(--bd-emerald);
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .bd-prose {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+      max-width: 48rem;
+      color: var(--bd-text);
+    }
+
+    .bd-prose p {
+      color: var(--bd-text);
+    }
+
+    .bd-note {
+      margin-top: 1.2rem;
+      padding: 0.95rem 1.05rem;
+      color: var(--bd-text);
+      background: var(--bd-panel);
+      border-left: 4px solid var(--bd-emerald);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .bd-map-intro {
+      margin-top: 0.85rem;
+      max-width: 46rem;
+      color: var(--bd-muted);
     }
 
     .bd-grid {
-      grid-template-columns: minmax(0, 1fr);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.35rem;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .bd-billy-wrap,
-    .bd-billy {
-      animation: none;
+    .bd-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 100%;
+      padding: 1.05rem 1.05rem 1.15rem;
+      background: linear-gradient(180deg, rgba(13, 27, 38, 0.96), rgba(9, 20, 30, 0.96));
+      border: 1px solid var(--bd-line);
+      border-radius: var(--bd-radius);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
-  }
-</style>
+
+    .bd-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(46, 230, 166, 0.18);
+    }
+
+    .bd-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.45rem 0.7rem;
+    }
+
+    .bd-file {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      color: var(--bd-cyan);
+      font-family: var(--bd-mono);
+      font-size: 0.86rem;
+    }
+
+    .bd-badge {
+      flex: 0 0 auto;
+      padding: 0.16rem 0.5rem;
+      color: #07111a;
+      background: var(--bd-yellow);
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .bd-doc-root a.bd-badge {
+      color: #07111a;
+      background: var(--bd-emerald);
+      text-decoration: none;
+    }
+
+    .bd-doc-root a.bd-badge:hover,
+    .bd-doc-root a.bd-badge:focus-visible {
+      color: #07111a;
+      background: #5cf0bb;
+      text-decoration: none;
+    }
+
+    .bd-card p {
+      color: var(--bd-muted);
+      font-size: 0.98rem;
+    }
+
+    .bd-cta {
+      margin-top: 2.8rem;
+      padding: 1.4rem 0 0.2rem;
+    }
+
+    .bd-cta-box {
+      display: grid;
+      gap: 1rem;
+      max-width: 100%;
+      padding: 1.3rem 1.25rem;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(239, 68, 68, 0.12), transparent 32%),
+        var(--bd-panel);
+      border: 1px solid var(--bd-line);
+      border-radius: 20px;
+    }
+
+    .bd-cta-box h2 {
+      color: var(--bd-yellow);
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    }
+
+    .bd-cta-box p {
+      color: var(--bd-muted);
+    }
+
+    .bd-cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .bd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-height: 2.7rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .bd-btn-play {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-btn-play:hover {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-btn-git {
+      color: var(--bd-text);
+      background: transparent;
+      border: 1px solid var(--bd-cyan);
+    }
+
+    .bd-btn-git:hover {
+      color: var(--bd-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .bd-btn-site {
+      color: #07111a;
+      background: var(--bd-yellow);
+    }
+
+    .bd-btn-site:hover {
+      color: #07111a;
+      background: #fde047;
+    }
+
+    .bd-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes bd-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes bd-idle {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 133.333% 0;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .bd-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 782px) {
+      body.admin-bar .bd-topbar {
+        top: 46px;
+      }
+
+      body.admin-bar .bd-doc-root [id] {
+        scroll-margin-top: calc(var(--bd-topbar-h) + 46px + 0.75rem);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .bd-doc-root {
+        padding-top: 8rem;
+      }
+
+      .bd-doc-root [id] {
+        scroll-margin-top: 8.5rem;
+      }
+
+      body.admin-bar .bd-doc-root {
+        padding-top: calc(8rem + 46px);
+      }
+
+      body.admin-bar .bd-doc-root [id] {
+        scroll-margin-top: calc(8.5rem + 46px);
+      }
+
+      .bd-topbar {
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.65rem;
+      }
+
+      .bd-topbar-inner {
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.35rem 0.65rem;
+        height: auto;
+      }
+
+      .bd-topbar-brand {
+        font-size: 0.7rem;
+        padding: 0.22rem 0.58rem;
+      }
+
+      .bd-topbar-links {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.18rem 0.08rem;
+        overflow: visible;
+      }
+
+      .bd-topbar-links a {
+        padding: 0.24rem 0.34rem;
+        font-size: 0.76rem;
+      }
+
+      .bd-stage {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: auto;
+      }
+
+      .bd-billy-wrap {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        z-index: 2;
+        width: 9.2rem;
+        height: 9.2rem;
+        margin: 1.35rem auto 0.35rem;
+        transform: none;
+        animation: bd-float 2.6s ease-in-out infinite;
+      }
+
+      .bd-dialogue {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        z-index: 3;
+        margin: 0.95rem 0.7rem 0.8rem;
+        padding: 1.25rem 0.9rem 0.95rem;
+      }
+
+      .bd-dialogue-text {
+        min-height: 0;
+        font-size: 0.95rem;
+      }
+
+      .bd-cta-links {
+        flex-direction: column;
+      }
+
+      .bd-btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .bd-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .bd-billy-wrap,
+      .bd-billy {
+        animation: none;
+      }
+    }
+  </style>
 
   <nav class="bd-topbar" aria-label="Navigazione Billy Debug">
     <div class="bd-topbar-inner">
@@ -765,7 +790,8 @@
         <li><a href="#bd-top">Home</a></li>
         <li><a href="#bd-story">Storia</a></li>
         <li><a href="#bd-docs-map">Documentazione</a></li>
-        <li><a href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank" rel="noopener">Gioca alla Demo</a></li>
+        <li><a href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank" rel="noopener">Gioca alla
+            Demo</a></li>
         <li><a href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </div>
@@ -775,18 +801,13 @@
     <div class="bd-hero-copy">
       <p class="bd-kicker">BeeEngine JS · BeeLadybug · HTML5 Canvas</p>
       <h1 class="bd-title">Billy Debug</h1>
-      <p class="bd-lead">Un platform 2D nato da un errore di battitura. Billy attraversa livelli fatti di codice, e questa documentazione racconta il gioco file dopo file.</p>
+      <p class="bd-lead">Un platform 2D nato da un errore di battitura. Billy attraversa livelli fatti di codice, e
+        questa documentazione racconta il gioco file dopo file.</p>
     </div>
 
     <div class="bd-stage">
-      <img
-        class="bd-stage-bg"
-        src="https://antonioprosperi2-svg.github.io/Billy-Debug/assets/bg-level1.png"
-        alt=""
-        width="1600"
-        height="900"
-        decoding="async"
-      >
+      <img class="bd-stage-bg" src="https://antonioprosperi2-svg.github.io/Billy-Debug/assets/bg-level1.png" alt=""
+        width="1600" height="900" decoding="async">
       <div class="bd-stage-shade" aria-hidden="true"></div>
       <div class="bd-billy-wrap" aria-hidden="true">
         <div class="bd-billy"></div>
@@ -794,7 +815,9 @@
 
       <div class="bd-dialogue" role="region" aria-labelledby="bd-billy-name">
         <p class="bd-nameplate" id="bd-billy-name">BILLY DEBUG</p>
-        <p class="bd-dialogue-text" id="bd-dialogue-text" aria-live="polite">Ciao! Sono Billy Debug, nato per sbaglio da un errore di battitura mentre il mio autore cercava di scrivere BeeLadybug. Sei pronto a scoprire come è costruito il gioco file dopo file?</p>
+        <p class="bd-dialogue-text" id="bd-dialogue-text" aria-live="polite">Ciao! Sono Billy Debug, nato per sbaglio da
+          un errore di battitura mentre il mio autore cercava di scrivere BeeLadybug. Sei pronto a scoprire come è
+          costruito il gioco file dopo file?</p>
         <ul class="bd-choices">
           <li>
             <button class="bd-choice" type="button" data-bd-choice="docs">
@@ -809,7 +832,8 @@
             </button>
           </li>
           <li>
-            <a class="bd-choice" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank" rel="noopener">
+            <a class="bd-choice" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank"
+              rel="noopener">
               <span class="bd-choice-mark" aria-hidden="true">▶</span>
               <span>Gioca subito alla demo live</span>
             </a>
@@ -824,23 +848,36 @@
       <p class="bd-kicker">Origine</p>
       <h2 id="bd-story-title">Come è nato Billy Debug (Born from a typo)</h2>
       <div class="bd-prose">
-        <p>Billy Debug è nato per sbaglio. Mentre scriveva in chat, l’autore voleva raccontare una nuova versione di BeeLadybug per WordPress. Al posto di <code>BeeLadybug</code> è uscito <code>billydebug</code>. Il nome suonava già come il titolo di un gioco, e una ricerca durata quasi un giorno non ha trovato un platform con lo stesso nome.</p>
-        <p>Da quell’errore di battitura è arrivata l’idea: Billy è il figlio simbolico di BeeEngine JS e di BeeLadybug. BeeEngine è il motore 2D in JavaScript puro che fa girare il gioco sul Canvas HTML5. BeeLadybug è la compagna di debug, la console e l’overlay delle hitbox. Billy eredita entrambi: un personaggio che cammina nel codice, e un mondo che sembra una scheda elettronica in riparazione.</p>
+        <p>Billy Debug è nato per sbaglio. Mentre scriveva in chat, l’autore voleva raccontare una nuova versione di
+          BeeLadybug per WordPress. Al posto di <code>BeeLadybug</code> è uscito <code>billydebug</code>. Il nome
+          suonava già come il titolo di un gioco, e una ricerca durata quasi un giorno non ha trovato un platform con lo
+          stesso nome.</p>
+        <p>Da quell’errore di battitura è arrivata l’idea: Billy è il figlio simbolico di BeeEngine JS e di BeeLadybug.
+          BeeEngine è il motore 2D in JavaScript puro che fa girare il gioco sul Canvas HTML5. BeeLadybug è la compagna
+          di debug, la console e l’overlay delle hitbox. Billy eredita entrambi: un personaggio che cammina nel codice,
+          e un mondo che sembra una scheda elettronica in riparazione.</p>
         <h3>Un platform fatto di codice, aperto a tutti</h3>
-        <p>Il gioco è costruito in JavaScript puro, HTML5 Canvas e mappe Tiled. Il livello 01, Boot Sequence, carica <code>maps/livell1.json</code> con <code>BeeTilemapLoader</code>, disegna lo sfondo a parallasse e lascia Billy camminare e saltare sulle piattaforme del circuito. Il progetto è open source con licenza MIT: chiunque può leggere il codice, provarlo nel browser e contribuire.</p>
+        <p>Il gioco è costruito in JavaScript puro, HTML5 Canvas e mappe Tiled. Il livello 01, Boot Sequence, carica
+          <code>maps/livell1.json</code> con <code>BeeTilemapLoader</code>, disegna lo sfondo a parallasse e lascia
+          Billy camminare e saltare sulle piattaforme del circuito. Il progetto è open source con licenza MIT: chiunque
+          può leggere il codice, provarlo nel browser e contribuire.
+        </p>
       </div>
-      <p class="bd-note">Nella fiction del gioco Billy sistema i bug con la chiave inglese. In questa prima versione cammina, salta e sta in piedi sulle piattaforme. La documentazione qui sotto spiega come è montato ogni file.</p>
+      <p class="bd-note">Nella fiction del gioco Billy sistema i bug con la chiave inglese. In questa prima versione
+        cammina, salta e sta in piedi sulle piattaforme. La documentazione qui sotto spiega come è montato ogni file.
+      </p>
     </section>
 
     <section class="bd-section" id="bd-docs-map" aria-labelledby="bd-docs-title">
       <p class="bd-kicker">Documentazione</p>
       <h2 id="bd-docs-title">Esplora il codice, file per file</h2>
-      <p class="bd-map-intro">Ogni scheda corrisponde a un file del gioco. Le guide complete arriveranno una alla volta: per ora trovi la mappa, così sai dove mettere le mani quando apri il repository.</p>
+      <p class="bd-map-intro">Ogni scheda corrisponde a un file del gioco. Le guide complete arriveranno una alla volta:
+        per ora trovi la mappa, così sai dove mettere le mani quando apri il repository.</p>
       <div class="bd-grid">
         <article class="bd-card">
           <div class="bd-card-top">
             <h3 class="bd-file">src/index.html</h3>
-            <span class="bd-badge">In arrivo</span>
+            <span class="bd-badge">Leggi</span>
           </div>
           <p>Struttura HTML della pagina di gioco e canvas.</p>
         </article>
@@ -892,96 +929,99 @@
     <section class="bd-cta" aria-labelledby="bd-cta-title">
       <div class="bd-cta-box">
         <h2 id="bd-cta-title">Gioca, leggi il codice, torna all’ecosistema Bee</h2>
-        <p>La demo live è il livello 01 giocabile nel browser. Il repository GitHub contiene il gioco completo. beeenginejs.com raccoglie BeeEngine JS, BeeLadybug e le guide di Billy Debug.</p>
+        <p>La demo live è il livello 01 giocabile nel browser. Il repository GitHub contiene il gioco completo.
+          beeenginejs.com raccoglie BeeEngine JS, BeeLadybug e le guide di Billy Debug.</p>
         <div class="bd-cta-links">
-          <a class="bd-btn bd-btn-play" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank" rel="noopener">Gioca alla demo live</a>
-          <a class="bd-btn bd-btn-git" href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">Apri il repository GitHub</a>
+          <a class="bd-btn bd-btn-play" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank"
+            rel="noopener">Gioca alla demo live</a>
+          <a class="bd-btn bd-btn-git" href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank"
+            rel="noopener">Apri il repository GitHub</a>
           <a class="bd-btn bd-btn-site" href="https://beeenginejs.com">Vai su beeenginejs.com</a>
         </div>
       </div>
     </section>
   </article>
 
-<script>
-  /* Billy Debug home. Keep this script free of ampersands and angle brackets:
-     WordPress encodes them inside Custom HTML inline scripts. */
-  (function () {
-    "use strict";
+  <script>
+    /* Billy Debug home. Keep this script free of ampersands and angle brackets:
+       WordPress encodes them inside Custom HTML inline scripts. */
+    (function () {
+      "use strict";
 
-    var root = document.querySelector(".bd-doc-root");
-    if (!root) return;
+      var root = document.querySelector(".bd-doc-root");
+      if (!root) return;
 
-    var dialogue = root.querySelector("#bd-dialogue-text");
-    var bg = root.querySelector(".bd-stage-bg");
-    var billy = root.querySelector(".bd-billy");
-    var lines = {
-      docs: "Perfetto! Scorri la mappa: ogni scheda è un file del gioco, e presto ci sarà la guida completa.",
-      story: "Allora ascolta: sono nato da un errore di battitura. La storia completa è qui sotto.",
-      play: "Vai! Il livello 01 ti aspetta. Clicca il gioco, poi usa le frecce per camminare e Spazio per saltare."
-    };
-
-    function markMissing(el) {
-      if (!el) return;
-      el.classList.add("bd-is-missing");
-    }
-
-    if (bg) {
-      bg.addEventListener("error", function () {
-        markMissing(bg);
-      });
-      if (bg.complete) {
-        if (!bg.naturalWidth) markMissing(bg);
-      }
-    }
-
-    if (billy) {
-      var probe = new Image();
-      probe.onerror = function () {
-        markMissing(billy);
+      var dialogue = root.querySelector("#bd-dialogue-text");
+      var bg = root.querySelector(".bd-stage-bg");
+      var billy = root.querySelector(".bd-billy");
+      var lines = {
+        docs: "Perfetto! Scorri la mappa: ogni scheda è un file del gioco, e presto ci sarà la guida completa.",
+        story: "Allora ascolta: sono nato da un errore di battitura. La storia completa è qui sotto.",
+        play: "Vai! Il livello 01 ti aspetta. Clicca il gioco, poi usa le frecce per camminare e Spazio per saltare."
       };
-      probe.src = "https://antonioprosperi2-svg.github.io/Billy-Debug/assets/billy.png";
-    }
 
-    function setLine(key) {
-      if (!dialogue) return;
-      if (!lines[key]) return;
-      dialogue.textContent = lines[key];
-    }
+      function markMissing(el) {
+        if (!el) return;
+        el.classList.add("bd-is-missing");
+      }
 
-    function goTo(id) {
-      var target = document.getElementById(id);
-      if (!target) return;
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+      if (bg) {
+        bg.addEventListener("error", function () {
+          markMissing(bg);
+        });
+        if (bg.complete) {
+          if (!bg.naturalWidth) markMissing(bg);
+        }
+      }
 
-    function activate(choice) {
-      var all = root.querySelectorAll(".bd-choice");
-      Array.prototype.forEach.call(all, function (node) {
-        node.classList.remove("bd-is-active");
+      if (billy) {
+        var probe = new Image();
+        probe.onerror = function () {
+          markMissing(billy);
+        };
+        probe.src = "https://antonioprosperi2-svg.github.io/Billy-Debug/assets/billy.png";
+      }
+
+      function setLine(key) {
+        if (!dialogue) return;
+        if (!lines[key]) return;
+        dialogue.textContent = lines[key];
+      }
+
+      function goTo(id) {
+        var target = document.getElementById(id);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function activate(choice) {
+        var all = root.querySelectorAll(".bd-choice");
+        Array.prototype.forEach.call(all, function (node) {
+          node.classList.remove("bd-is-active");
+        });
+        if (choice) choice.classList.add("bd-is-active");
+      }
+
+      root.addEventListener("click", function (event) {
+        var choice = event.target.closest(".bd-choice");
+        if (!choice) return;
+        if (!root.contains(choice)) return;
+
+        activate(choice);
+
+        var kind = choice.getAttribute("data-bd-choice");
+        if (kind === "docs") {
+          setLine("docs");
+          goTo("bd-docs-map");
+        }
+        if (kind === "story") {
+          setLine("story");
+          goTo("bd-story");
+        }
+        if (choice.tagName === "A") {
+          setLine("play");
+        }
       });
-      if (choice) choice.classList.add("bd-is-active");
-    }
-
-    root.addEventListener("click", function (event) {
-      var choice = event.target.closest(".bd-choice");
-      if (!choice) return;
-      if (!root.contains(choice)) return;
-
-      activate(choice);
-
-      var kind = choice.getAttribute("data-bd-choice");
-      if (kind === "docs") {
-        setLine("docs");
-        goTo("bd-docs-map");
-      }
-      if (kind === "story") {
-        setLine("story");
-        goTo("bd-story");
-      }
-      if (choice.tagName === "A") {
-        setLine("play");
-      }
-    });
-  })();
-</script>
+    })();
+  </script>
 </section>
