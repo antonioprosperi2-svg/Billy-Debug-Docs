@@ -1,4 +1,5 @@
 # Billy-Debug-Docs
+![family](https://beeenginejs.com/wp-content/uploads/2026/12/bee-ecosystem-og.png)
 
 This repository stores the custom HTML documentation and story pages for **Billy Debug**, published on [beeenginejs.com](https://beeenginejs.com) as WordPress content of the custom post type `billydebug`.
 
