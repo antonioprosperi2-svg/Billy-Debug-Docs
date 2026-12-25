@@ -18,7 +18,7 @@ Billy-Debug-Docs/
 ├── billy-debug-home.html    Opening documentation and story page
 └── src/
     ├── index.html           Ready: Italian guide to the game index.html entry point
-    ├── style.html           Style, responsive layout, and mobile UI
+    ├── style.html           Ready: Italian guide to the game style.css layout and mobile UI
     ├── mainjs.html          BeeEngine boot, asset preload, and level start
     ├── level.html           Level 01, parallax, camera, controls, collisions
     ├── billy.html           Billy character, spritesheet, animations, hitbox
@@ -26,7 +26,7 @@ Billy-Debug-Docs/
     └── livell1json.html     Tiled JSON map and BeeTilemapLoader
 ```
 
-`billy-debug-home.html` is the welcome page: a fixed top navigation bar, origin story, interactive RPG-style intro, and a map of the seven source-file guides. `src/index.html` is ready: it documents the game `index.html` entry point, head metadata, canvas stage, controls legend, and `src/main.js` bootstrap. The other files in `src/` are reserved for the remaining guides and will be written one by one.
+`billy-debug-home.html` is the welcome page: a fixed top navigation bar, origin story, interactive RPG-style intro, and a map of the seven source-file guides. `src/index.html` is ready: it documents the game `index.html` entry point, head metadata, canvas stage, controls legend, and `src/main.js` bootstrap. `src/style.html` is ready: it documents `src/style.css`, including the desktop page layout, canvas stage, portrait rotate hint, and landscape fullscreen rules. The other files in `src/` are reserved for the remaining guides and will be written one by one.
 
 ## How to publish
 
