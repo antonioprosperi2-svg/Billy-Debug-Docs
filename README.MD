@@ -26,7 +26,7 @@ Billy-Debug-Docs/
     └── livell1json.html     Tiled JSON map and BeeTilemapLoader
 ```
 
-`billy-debug-home.html` is the welcome page: a fixed top navigation bar, origin story, interactive RPG-style intro, and a map of the seven source-file guides. `src/index.html` is ready: it documents the game `index.html` entry point, head metadata, canvas stage, controls legend, and `src/main.js` bootstrap. `src/style.html` is ready: it documents `src/style.css`, including the desktop page layout, canvas stage, portrait rotate hint, and landscape fullscreen rules. The other files in `src/` are reserved for the remaining guides and will be written one by one.
+`billy-debug-home.html` is the welcome page: a fixed top navigation bar, origin story, interactive RPG-style intro, and a map of the seven source-file guides. `src/index.html` is ready: it documents the game `index.html` entry point, head metadata, canvas stage, controls legend, and `src/main.js` bootstrap. `src/style.html` is ready: it documents `src/style.css`, including the desktop page layout, canvas stage, portrait rotate hint, and landscape fullscreen rules. Ready guides include a file chip row and previous/next buttons so readers can move between published pages without returning to the home map. Empty `href=""` attributes are placeholders for the WordPress URLs, to be filled after each page is published. The other files in `src/` are reserved for the remaining guides and will be written one by one.
 
 ## How to publish
 

@@ -94,6 +94,19 @@
       color: #07111a;
     }
 
+    .bd-doc-root a.bd-btn-next,
+    .bd-doc-root a.bd-btn-next:hover,
+    .bd-doc-root a.bd-btn-prev,
+    .bd-doc-root a.bd-btn-prev:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-file-chip,
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      text-decoration: none;
+    }
+
     body.single-billydebug {
       overflow-x: clip;
     }
@@ -258,6 +271,48 @@
       font-size: 1.08rem;
     }
 
+    .bd-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.15rem;
+      max-width: 100%;
+    }
+
+    .bd-file-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .bd-doc-root a.bd-file-chip {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-file-chip.is-current {
+      color: #07111a;
+      background: var(--bd-yellow);
+    }
+
+    .bd-file-chip.is-soon {
+      color: var(--bd-muted);
+      background: rgba(13, 27, 38, 0.9);
+      border: 1px solid var(--bd-line);
+    }
+
     .bd-section {
       padding: 2.4rem 0 0.4rem;
     }
@@ -362,7 +417,8 @@
       color: var(--bd-muted);
     }
 
-    .bd-cta-links {
+    .bd-cta-links,
+    .bd-pager {
       display: flex;
       flex-wrap: wrap;
       gap: 0.7rem;
@@ -409,6 +465,26 @@
     .bd-btn-site:hover {
       color: #07111a;
       background: #fde047;
+    }
+
+    .bd-btn-next {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-btn-next:hover {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-btn-prev {
+      color: #07111a;
+      background: var(--bd-cyan);
+    }
+
+    .bd-btn-prev:hover {
+      color: #07111a;
+      background: #7dd3fc;
     }
 
     @media (max-width: 782px) {
@@ -471,7 +547,8 @@
         font-size: 0.76rem;
       }
 
-      .bd-cta-links {
+      .bd-cta-links,
+      .bd-pager {
         flex-direction: column;
       }
 
@@ -504,6 +581,15 @@
       <h1 class="bd-title">style.css: layout, canvas e telefono</h1>
       <p class="bd-lead">Questa pagina spiega il file <code>src/style.css</code> di Billy Debug. È il foglio di stile
         del gioco: colori, pagina su PC, canvas 960×540 e regole per il telefono in verticale e in orizzontale.</p>
+      <nav class="bd-files" aria-label="Guide dei file di Billy Debug">
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/index-html/">index.html</a>
+        <span class="bd-file-chip is-current" aria-current="page">style.css</span>
+        <span class="bd-file-chip is-soon">main.js</span>
+        <span class="bd-file-chip is-soon">level.js</span>
+        <span class="bd-file-chip is-soon">billy.js</span>
+        <span class="bd-file-chip is-soon">circuit</span>
+        <span class="bd-file-chip is-soon">livell1.json</span>
+      </nav>
     </div>
   </header>
 
@@ -801,9 +887,12 @@ kbd {
         <p class="bd-kicker">Navigazione</p>
         <h2 id="bd-next-title">Prossimo file: main.js — in arrivo</h2>
         <p>La guida successiva racconterà <code>src/main.js</code>: avvio di BeeEngine, caricamento degli asset e
-          misure della finestra sul telefono. Per ora puoi tornare alla home di Billy Debug.</p>
+          misure della finestra sul telefono. Intanto puoi tornare a <code>index.html</code> o alla home.</p>
+        <div class="bd-pager">
+          <a class="bd-btn bd-btn-prev" href="https://beeenginejs.com/billydebug/index-html/">← index.html</a>
+          <a class="bd-btn bd-btn-site" href="https://beeenginejs.com/billydebug/platform-2d/">Billy-Debug Home</a>
+        </div>
         <div class="bd-cta-links">
-          <a class="bd-btn bd-btn-site" href="https://beeenginejs.com/billydebug/platform-2d/">← Billy-Debug Home</a>
           <a class="bd-btn bd-btn-play" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank"
             rel="noopener">Gioca alla demo live</a>
           <a class="bd-btn bd-btn-git" href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank"

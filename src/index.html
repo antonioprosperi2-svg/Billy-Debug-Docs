@@ -94,6 +94,19 @@
       color: #07111a;
     }
 
+    .bd-doc-root a.bd-btn-next,
+    .bd-doc-root a.bd-btn-next:hover,
+    .bd-doc-root a.bd-btn-prev,
+    .bd-doc-root a.bd-btn-prev:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-file-chip,
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      text-decoration: none;
+    }
+
     body.single-billydebug {
       overflow-x: clip;
     }
@@ -258,6 +271,48 @@
       font-size: 1.08rem;
     }
 
+    .bd-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.15rem;
+      max-width: 100%;
+    }
+
+    .bd-file-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .bd-doc-root a.bd-file-chip {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-file-chip.is-current {
+      color: #07111a;
+      background: var(--bd-yellow);
+    }
+
+    .bd-file-chip.is-soon {
+      color: var(--bd-muted);
+      background: rgba(13, 27, 38, 0.9);
+      border: 1px solid var(--bd-line);
+    }
+
     .bd-section {
       padding: 2.4rem 0 0.4rem;
     }
@@ -362,7 +417,8 @@
       color: var(--bd-muted);
     }
 
-    .bd-cta-links {
+    .bd-cta-links,
+    .bd-pager {
       display: flex;
       flex-wrap: wrap;
       gap: 0.7rem;
@@ -409,6 +465,26 @@
     .bd-btn-site:hover {
       color: #07111a;
       background: #fde047;
+    }
+
+    .bd-btn-next {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-btn-next:hover {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-btn-prev {
+      color: #07111a;
+      background: var(--bd-cyan);
+    }
+
+    .bd-btn-prev:hover {
+      color: #07111a;
+      background: #7dd3fc;
     }
 
     @media (max-width: 782px) {
@@ -471,7 +547,8 @@
         font-size: 0.76rem;
       }
 
-      .bd-cta-links {
+      .bd-cta-links,
+      .bd-pager {
         flex-direction: column;
       }
 
@@ -505,6 +582,16 @@
       <p class="bd-lead">Questa pagina spiega il file <code>index.html</code> del gioco. È la prima pagina che il
         browser apre: prepara i metadati, mostra il canvas 960×540 e carica il modulo JavaScript che avvia BeeEngine.
       </p>
+      <nav class="bd-files" aria-label="Guide dei file di Billy Debug">
+        <span class="bd-file-chip is-current" aria-current="page">index.html</span>
+        <!-- Incolla qui l'URL WordPress della guida style.css -->
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/style-css/">style.css</a>
+        <span class="bd-file-chip is-soon">main.js</span>
+        <span class="bd-file-chip is-soon">level.js</span>
+        <span class="bd-file-chip is-soon">billy.js</span>
+        <span class="bd-file-chip is-soon">circuit</span>
+        <span class="bd-file-chip is-soon">livell1.json</span>
+      </nav>
     </div>
   </header>
 
@@ -518,7 +605,8 @@
           che fanno partire il livello 01, Boot Sequence.</p>
         <p>Il browser legge questo file per primo. Da qui scopre dove si trova il foglio di stile
           <code>src/style.css</code>, dove si trova BeeEngine e quale modulo deve eseguire: <code>src/main.js</code>.
-          Senza questa pagina il canvas non esiste e il motore non ha un posto in cui disegnare.</p>
+          Senza questa pagina il canvas non esiste e il motore non ha un posto in cui disegnare.
+        </p>
         <p>Il file va aperto tramite un server locale, per esempio <code>npm start</code> oppure Live Server. Un
           indirizzo <code>file://</code> non carica i moduli ES e la import map.</p>
       </div>
@@ -557,7 +645,8 @@
         <p><code>manifest.webmanifest</code> permette di aggiungere Billy Debug alla schermata Home. Il manifest chiede
           schermo intero e orientamento orizzontale, così il gioco si apre senza le barre del browser.
           <code>apple-touch-icon</code> punta a <code>assets/billy.png</code>, lo stesso foglio sprite usato dal
-          personaggio.</p>
+          personaggio.
+        </p>
         <p>Il CSS del gioco sta in un file separato: <code>src/style.css</code>. <code>index.html</code> lo collega con
           un solo <code>&lt;link rel="stylesheet"&gt;</code>. In questo modo la struttura HTML resta leggibile e lo
           stile può cambiare senza toccare il canvas.</p>
@@ -572,7 +661,8 @@
         <p>La import map dice al browser che il nome <code>beeengine</code> corrisponde al file
           <code>./node_modules/beeengine/BeeEngine.js</code>. Così <code>src/main.js</code> può scrivere
           <code>import { BeeEngine, BeeTilemapLoader } from 'beeengine'</code> senza un bundler. La mappa deve stare
-          nella pagina prima del modulo che la usa.</p>
+          nella pagina prima del modulo che la usa.
+        </p>
       </div>
       <pre class="bd-code"><code>  &lt;script type="importmap"&gt;
   {
@@ -599,7 +689,8 @@
       <div class="bd-prose">
         <p>Su un dispositivo touch in verticale, il CSS nasconde header, canvas e footer e mostra
           <code>.rotate-hint</code>. Il messaggio chiede di girare il telefono, perché Billy Debug si gioca in
-          orizzontale. <code>role="status"</code> rende l’avviso disponibile anche alle tecnologie assistive.</p>
+          orizzontale. <code>role="status"</code> rende l’avviso disponibile anche alle tecnologie assistive.
+        </p>
       </div>
       <pre class="bd-code"><code>  &lt;div class="rotate-hint" role="status"&gt;
     &lt;p class="rotate-mark" aria-hidden="true"&gt;↻&lt;/p&gt;
@@ -628,7 +719,8 @@
           continua a lavorare su quella risoluzione.</p>
         <p><code>tabindex="0"</code> rende il canvas raggiungibile da tastiera. <code>aria-label</code> spiega come
           giocare su PC e su telefono. Sotto il canvas, <code>#status</code> mostra “Loading Billy…” finché
-          <code>main.js</code> non ha caricato sprite, sfondo e mappa. Poi lo stato viene nascosto.</p>
+          <code>main.js</code> non ha caricato sprite, sfondo e mappa. Poi lo stato viene nascosto.
+        </p>
       </div>
       <pre class="bd-code"><code>  &lt;main&gt;
     &lt;div class="stage"&gt;
@@ -673,7 +765,8 @@
           chi apre la demo e vuole sapere quale build sta giocando.</p>
         <p>L’ultima riga del body è lo script che fa partire tutto. <code>type="module"</code> carica
           <code>src/main.js</code> come modulo ES. Da lì il gioco importa BeeEngine, legge la import map, prende il
-          canvas <code>#game</code> e avvia il livello 01.</p>
+          canvas <code>#game</code> e avvia il livello 01.
+        </p>
       </div>
       <pre class="bd-code"><code>  &lt;footer class="site-footer"&gt;
     &lt;p&gt;Billy Debug 0.1.7 · built with BeeEngine 2.15.0&lt;/p&gt;
@@ -689,7 +782,8 @@
           potrebbe partire.</p>
         <p>Dopo l’avvio, <code>main.js</code> carica <code>assets/billy.png</code>, <code>assets/bg-level1.png</code> e
           <code>maps/livell1.json</code>. Quei file non sono scritti dentro <code>index.html</code>: la pagina si limita
-          a offrire il canvas e a chiamare il modulo.</p>
+          a offrire il canvas e a chiamare il modulo.
+        </p>
       </div>
       <p class="bd-note">Per vedere il risultato apri la <a href="https://antonioprosperi2-svg.github.io/Billy-Debug/"
           target="_blank" rel="noopener">demo live</a>. Il codice completo è nel <a
@@ -700,11 +794,15 @@
     <section class="bd-cta" id="bd-next" aria-labelledby="bd-next-title">
       <div class="bd-cta-box">
         <p class="bd-kicker">Navigazione</p>
-        <h2 id="bd-next-title">Prossimo file: style.css — in arrivo</h2>
-        <p>La guida successiva racconterà <code>src/style.css</code>: layout della pagina, canvas responsive e regole
-          per il telefono in orizzontale. Per ora puoi tornare alla home di Billy Debug.</p>
-        <div class="bd-cta-links">
+        <h2 id="bd-next-title">Prossimo file: style.css</h2>
+        <p>La guida successiva racconta <code>src/style.css</code>: layout della pagina, canvas responsive e regole
+          per il telefono in orizzontale. Da qui puoi aprirla senza tornare alla home.</p>
+        <div class="bd-pager">
           <a class="bd-btn bd-btn-site" href="https://beeenginejs.com/billydebug/platform-2d/">← Billy-Debug Home</a>
+          <!-- Incolla qui l'URL WordPress della guida style.css -->
+          <a class="bd-btn bd-btn-next" href="https://beeenginejs.com/billydebug/style-css/">style.css →</a>
+        </div>
+        <div class="bd-cta-links">
           <a class="bd-btn bd-btn-play" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank"
             rel="noopener">Gioca alla demo live</a>
           <a class="bd-btn bd-btn-git" href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank"
