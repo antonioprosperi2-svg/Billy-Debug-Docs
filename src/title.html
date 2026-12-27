@@ -1,0 +1,780 @@
+<!-- Billy Debug docs: title.js. Paste this whole file into one Custom HTML block.
+     WordPress custom post type: billydebug. No html/head/body tags. -->
+<section class="bd-doc-root" id="bd-top" lang="it">
+  <style>
+    .bd-doc-root {
+      --bd-bg: #07111a;
+      --bd-panel: #0d1b26;
+      --bd-emerald: #2ee6a6;
+      --bd-cyan: #38bdf8;
+      --bd-yellow: #facc15;
+      --bd-red: #ef4444;
+      --bd-text: #e6f4f1;
+      --bd-muted: #9ec4bc;
+      --bd-line: rgba(46, 230, 166, 0.28);
+      --bd-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --bd-radius: 18px;
+      --bd-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+      --bd-max: 72rem;
+      --bd-topbar-h: 3.5rem;
+
+      box-sizing: border-box;
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      margin-top: 0;
+      padding: 0 0 3.5rem;
+      padding-top: calc(var(--bd-topbar-h) + 1.5rem);
+      color: var(--bd-text);
+      font-family: var(--bd-font);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      background-color: var(--bd-bg);
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(ellipse at 90% 12%, rgba(46, 230, 166, 0.1), transparent 38%),
+        linear-gradient(180deg, #0a1824 0%, var(--bd-bg) 28%, #061018 100%);
+    }
+
+    .bd-doc-root *,
+    .bd-doc-root *::before,
+    .bd-doc-root *::after {
+      box-sizing: border-box;
+    }
+
+    .bd-doc-root h1,
+    .bd-doc-root h2,
+    .bd-doc-root h3,
+    .bd-doc-root p,
+    .bd-doc-root ul,
+    .bd-doc-root ol,
+    .bd-doc-root figure,
+    .bd-doc-root pre {
+      margin: 0;
+    }
+
+    .bd-doc-root a {
+      color: var(--bd-cyan);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    .bd-doc-root a:hover {
+      color: var(--bd-emerald);
+    }
+
+    .bd-doc-root a:focus-visible {
+      outline: 3px solid var(--bd-yellow);
+      outline-offset: 3px;
+    }
+
+    .bd-doc-root a.bd-btn {
+      text-decoration: none;
+    }
+
+    .bd-doc-root a.bd-btn-play,
+    .bd-doc-root a.bd-btn-play:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-btn-git {
+      color: var(--bd-text);
+    }
+
+    .bd-doc-root a.bd-btn-git:hover {
+      color: var(--bd-cyan);
+    }
+
+    .bd-doc-root a.bd-btn-site,
+    .bd-doc-root a.bd-btn-site:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-btn-next,
+    .bd-doc-root a.bd-btn-next:hover,
+    .bd-doc-root a.bd-btn-prev,
+    .bd-doc-root a.bd-btn-prev:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-file-chip,
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      text-decoration: none;
+    }
+
+    body.single-billydebug {
+      overflow-x: clip;
+    }
+
+    body.single-billydebug .site-header,
+    body.single-billydebug .entry-header {
+      display: none;
+    }
+
+    body.single-billydebug .inside-article,
+    body.single-billydebug .entry-content {
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+
+    .bd-doc-root code {
+      font-family: var(--bd-mono);
+      font-size: 0.92em;
+      color: var(--bd-emerald);
+      background: rgba(13, 27, 38, 0.9);
+      border: 1px solid var(--bd-line);
+      border-radius: 6px;
+      padding: 0.08em 0.38em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .bd-wrap {
+      width: min(var(--bd-max), calc(100% - 2rem));
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .bd-kicker {
+      margin: 0 0 0.45rem;
+      color: var(--bd-emerald);
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .bd-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      max-width: 100%;
+      height: var(--bd-topbar-h);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0 1.25rem;
+      background: rgba(7, 17, 26, 0.82);
+      border-bottom: 1px solid rgba(46, 230, 166, 0.55);
+      box-shadow: 0 1px 0 rgba(56, 189, 248, 0.35), 0 10px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    body.admin-bar .bd-topbar {
+      top: 32px;
+    }
+
+    .bd-doc-root [id] {
+      scroll-margin-top: calc(var(--bd-topbar-h) + 0.75rem);
+    }
+
+    body.admin-bar .bd-doc-root [id] {
+      scroll-margin-top: calc(var(--bd-topbar-h) + 32px + 0.75rem);
+    }
+
+    .bd-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.2rem;
+      width: 100%;
+      max-width: var(--bd-max);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    .bd-topbar-brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      padding: 0.28rem 0.7rem;
+      color: #07111a;
+      background: var(--bd-yellow);
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .bd-doc-root a.bd-topbar-brand,
+    .bd-doc-root a.bd-topbar-brand:hover {
+      color: #07111a;
+      text-decoration: none;
+    }
+
+    .bd-topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem 0.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bd-topbar-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.7rem;
+      color: var(--bd-text);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .bd-doc-root .bd-topbar-links a {
+      color: var(--bd-text);
+    }
+
+    .bd-doc-root .bd-topbar-links a:hover,
+    .bd-doc-root .bd-topbar-links a:focus-visible {
+      color: var(--bd-yellow);
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .bd-hero {
+      padding: 0 0 1.4rem;
+    }
+
+    .bd-hero-copy {
+      width: min(var(--bd-max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .bd-title {
+      color: var(--bd-yellow);
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
+    }
+
+    .bd-lead {
+      margin-top: 0.7rem;
+      max-width: 44rem;
+      color: var(--bd-muted);
+      font-size: 1.08rem;
+    }
+
+    .bd-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.15rem;
+      max-width: 100%;
+    }
+
+    .bd-file-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .bd-doc-root a.bd-file-chip {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-file-chip.is-current {
+      color: #07111a;
+      background: var(--bd-yellow);
+    }
+
+    .bd-file-chip.is-soon {
+      color: var(--bd-muted);
+      background: rgba(13, 27, 38, 0.9);
+      border: 1px solid var(--bd-line);
+    }
+
+    .bd-section {
+      padding: 2.4rem 0 0.4rem;
+    }
+
+    .bd-section h2 {
+      color: var(--bd-yellow);
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-section h3 {
+      margin-top: 1.35rem;
+      color: var(--bd-emerald);
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .bd-prose {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+      max-width: 48rem;
+      color: var(--bd-text);
+    }
+
+    .bd-prose ul,
+    .bd-prose ol {
+      padding-left: 1.2rem;
+    }
+
+    .bd-prose li+li {
+      margin-top: 0.35rem;
+    }
+
+    .bd-note {
+      margin-top: 1.2rem;
+      padding: 0.95rem 1.05rem;
+      color: var(--bd-text);
+      background: var(--bd-panel);
+      border-left: 4px solid var(--bd-emerald);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .bd-code {
+      margin-top: 1rem;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 1rem 1.05rem;
+      color: #d7ffe8;
+      background: #061018;
+      border: 1px solid var(--bd-line);
+      border-radius: 14px;
+      box-shadow: var(--bd-shadow);
+      font-family: var(--bd-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+
+    .bd-code code {
+      display: block;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      white-space: pre;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .bd-caption {
+      margin-top: 0.45rem;
+      color: var(--bd-muted);
+      font-size: 0.92rem;
+    }
+
+    .bd-cta {
+      margin-top: 2.8rem;
+      padding: 1.4rem 0 0.2rem;
+    }
+
+    .bd-cta-box {
+      display: grid;
+      gap: 1rem;
+      max-width: 100%;
+      padding: 1.3rem 1.25rem;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(239, 68, 68, 0.12), transparent 32%),
+        var(--bd-panel);
+      border: 1px solid var(--bd-line);
+      border-radius: 20px;
+    }
+
+    .bd-cta-box h2 {
+      color: var(--bd-yellow);
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    }
+
+    .bd-cta-box p {
+      color: var(--bd-muted);
+    }
+
+    .bd-cta-links,
+    .bd-pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .bd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-height: 2.7rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .bd-btn-play {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-btn-play:hover {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-btn-git {
+      color: var(--bd-text);
+      background: transparent;
+      border: 1px solid var(--bd-cyan);
+    }
+
+    .bd-btn-git:hover {
+      color: var(--bd-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .bd-btn-site {
+      color: #07111a;
+      background: var(--bd-yellow);
+    }
+
+    .bd-btn-site:hover {
+      color: #07111a;
+      background: #fde047;
+    }
+
+    .bd-btn-next {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-btn-next:hover {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-btn-prev {
+      color: #07111a;
+      background: var(--bd-cyan);
+    }
+
+    .bd-btn-prev:hover {
+      color: #07111a;
+      background: #7dd3fc;
+    }
+
+    @media (max-width: 782px) {
+      body.admin-bar .bd-topbar {
+        top: 46px;
+      }
+
+      body.admin-bar .bd-doc-root [id] {
+        scroll-margin-top: calc(var(--bd-topbar-h) + 46px + 0.75rem);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .bd-doc-root {
+        padding-top: 8rem;
+      }
+
+      .bd-doc-root [id] {
+        scroll-margin-top: 8.5rem;
+      }
+
+      body.admin-bar .bd-doc-root {
+        padding-top: calc(8rem + 46px);
+      }
+
+      body.admin-bar .bd-doc-root [id] {
+        scroll-margin-top: calc(8.5rem + 46px);
+      }
+
+      .bd-topbar {
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.65rem;
+      }
+
+      .bd-topbar-inner {
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.35rem 0.65rem;
+        height: auto;
+      }
+
+      .bd-topbar-brand {
+        font-size: 0.7rem;
+        padding: 0.22rem 0.58rem;
+      }
+
+      .bd-topbar-links {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.18rem 0.08rem;
+        overflow: visible;
+      }
+
+      .bd-topbar-links a {
+        padding: 0.24rem 0.34rem;
+        font-size: 0.76rem;
+      }
+
+      .bd-cta-links,
+      .bd-pager {
+        flex-direction: column;
+      }
+
+      .bd-btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+
+  <nav class="bd-topbar" aria-label="Navigazione documentazione title.js">
+    <div class="bd-topbar-inner">
+      <a class="bd-topbar-brand" href="https://beeenginejs.com/billydebug/platform-2d/">Billy Debug</a>
+      <ul class="bd-topbar-links">
+        <li><a href="https://beeenginejs.com/billydebug/platform-2d/">← Billy-Debug Home</a></li>
+        <li><a href="#bd-ruolo">Ruolo</a></li>
+        <li><a href="#bd-draw">Disegno</a></li>
+        <li><a href="#bd-play">Play</a></li>
+        <li><a href="#bd-music">Musica</a></li>
+        <li><a href="#bd-phone">Telefono</a></li>
+        <li><a href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank" rel="noopener">Demo</a></li>
+        <li><a href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="bd-hero">
+    <div class="bd-hero-copy">
+      <p class="bd-kicker">Documentazione · title.js</p>
+      <h1 class="bd-title">title.js: title screen, Play e mute</h1>
+      <p class="bd-lead">Questa pagina spiega il file <code>src/title.js</code> di Billy Debug. È la scena che
+        disegna il titolo, aspetta Play e decide se aprire il livello 01 o la mappa.</p>
+      <nav class="bd-files" aria-label="Guide dei file di Billy Debug">
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/index-html/">index.html</a>
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/style-css/">style.css</a>
+        <!-- Incolla qui l'URL WordPress della guida main.js -->
+        <a class="bd-file-chip" href="">main.js</a>
+        <span class="bd-file-chip is-current" aria-current="page">title.js</span>
+        <span class="bd-file-chip is-soon">level.js</span>
+        <span class="bd-file-chip is-soon">billy.js</span>
+        <span class="bd-file-chip is-soon">mappe</span>
+      </nav>
+    </div>
+  </header>
+
+  <article class="bd-wrap">
+    <section class="bd-section" id="bd-ruolo" aria-labelledby="bd-ruolo-title">
+      <p class="bd-kicker">A cosa serve</p>
+      <h2 id="bd-ruolo-title">Cosa fa title.js in Billy Debug</h2>
+      <div class="bd-prose">
+        <p><code>src/title.js</code> è la prima scena giocabile. Non carica i file e non crea BeeEngine.
+          Riceve da <code>main.js</code> le immagini del titolo, lo sprite di Billy, la musica, la dissolvenza
+          e i controlli touch. Poi disegna la schermata e aspetta Play.</p>
+        <p><code>main.js</code> registra la scena con <code>createTitle()</code> e apre sempre
+          <code>title</code> all’avvio. Da lì questo file decide dove andare: al livello 01 se non hai ancora
+          finito un livello, alla mappa se hai già dei progressi.</p>
+        <p>Il mute, il controllo delle immagini e il tasto Play usano funzioni di <code>level.js</code>.
+          I progressi arrivano da <code>progress.js</code>. Quale scena aprire lo dice anche
+          <code>levels.js</code>.</p>
+      </div>
+      <p class="bd-note">Versione documentata: Billy Debug 0.1.46, costruito con BeeEngine 2.15.0. Il gioco è giocabile
+        su PC e, in orizzontale, sul telefono.</p>
+    </section>
+
+    <section class="bd-section" id="bd-draw" aria-labelledby="bd-draw-title">
+      <p class="bd-kicker">Disegno</p>
+      <h2 id="bd-draw-title">Sfondo, logo, Billy e pulsante Play</h2>
+      <div class="bd-prose">
+        <p>In cima al file ci sono gli import e le misure della title screen. Il canvas resta 960×540.
+          Billy usa fotogrammi interi da 256 pixel di <code>billy.png</code>. I due personaggi stanno
+          ai lati, con gli stivali sulla stessa riga.</p>
+      </div>
+      <pre class="bd-code"><code>import { drawMuteButton, handleMuteInput, hitGameOverButton, jumpKeyDown, playMusic, uiReady } from './level.js';
+import { LEVELS, START_SCENE } from './levels.js';
+import { clearedLevels } from './progress.js';
+
+const VIEW_W = 960;
+const VIEW_H = 540;
+const FRAME = 256;
+
+const LOGO = { x: 226, y: 26, w: 508, h: 258 };
+const PLAY = { x: 480, y: 350, radius: 50 };
+const PRESS_PLAY = { x: 356, y: 430, w: 246, h: 30 };
+const BILLY_LEFT = { x: 71.6, y: 300, size: 204.8, row: 0 };
+const BILLY_RIGHT = { x: 674.7, y: 295, size: 212.4, row: 3, col: 2 };</code></pre>
+      <p class="bd-caption">Le posizioni sono in pixel del canvas. Play sta al centro, sotto il logo.</p>
+
+      <h3>Cosa arriva da main.js</h3>
+      <div class="bd-prose">
+        <p><code>main.js</code> carica lo sfondo <code>title-bg.webp</code>, il logo e la scritta Press Play
+          come immagini opzionali. Il pulsante Play è <code>ui-play.png</code>, lo stesso file usato
+          dall’interfaccia. Se un’immagine opzionale manca, <code>uiReady()</code> la salta e il titolo
+          resta comunque visibile.</p>
+      </div>
+      <pre class="bd-code"><code>const titleImages = { ...files.title, play: files.ui.next };
+game.scenes.add('title', createTitle(game, titleImages, files.billy, files.titleTrack, transition, touchControls));</code></pre>
+      <p class="bd-caption">title.js non cerca i file da solo. Li riceve già pronti dalla scena di avvio.</p>
+
+      <h3>draw()</h3>
+      <div class="bd-prose">
+        <p>Ogni fotogramma riempie lo sfondo, disegna l’immagine del titolo se c’è, poi i due Billy.
+          Quello a sinistra anima l’idle: 4 fotogrammi a 6 al secondo. Quello a destra resta fermo,
+          con la chiave inglese. Poi arrivano logo, Play che pulsa e la scritta Press Play.</p>
+        <p>Il mute sta in alto a destra. La dissolvenza si disegna per ultima, così copre tutta la scena
+          quando si cambia schermata.</p>
+      </div>
+      <pre class="bd-code"><code>drawBilly(ctx, billyImage, BILLY_LEFT, Math.floor(this.time * IDLE_FPS) % IDLE_FRAMES);
+drawBilly(ctx, billyImage, BILLY_RIGHT, BILLY_RIGHT.col);
+
+if (uiReady(images.logo)) ctx.drawImage(images.logo, LOGO.x, LOGO.y, LOGO.w, LOGO.h);
+
+const wave = Math.sin(this.time * PULSE_SPEED);
+const radius = PLAY.radius * (1 + PLAY_PULSE * wave);
+ctx.drawImage(images.play, PLAY.x - radius, PLAY.y - radius, radius * 2, radius * 2);</code></pre>
+      <p class="bd-caption">Il Play cresce e si restringe di poco. La scritta sotto pulsa con la stessa onda.</p>
+    </section>
+
+    <section class="bd-section" id="bd-play" aria-labelledby="bd-play-title">
+      <p class="bd-kicker">Play</p>
+      <h2 id="bd-play-title">Enter, Spazio, clic e destinazione</h2>
+      <div class="bd-prose">
+        <p>Quando la scena entra, azzera il tempo, nasconde i pulsanti touch e ferma la camera.
+          Tiene anche un blocco: il tasto o il dito che ha aperto il titolo deve essere rilasciato.
+          Così un salto o un clic rimasto premuto non fa partire subito il gioco.</p>
+      </div>
+      <pre class="bd-code"><code>enter() {
+  this.time = 0;
+  this.hold = true;
+  if (touchControls) touchControls.hidden = true;
+  if (game.camera && typeof game.camera.follow === 'function') {
+    game.camera.follow(null);
+    game.camera.x = 0;
+    game.camera.y = 0;
+  }
+}</code></pre>
+      <p class="bd-caption">Sulla title screen i pulsanti di camminata e salto non servono, quindi restano nascosti.</p>
+
+      <h3>Cosa conta come Play</h3>
+      <div class="bd-prose">
+        <p>Play parte con <code>Enter</code>, il tastierino o <code>Space</code>. Parte anche con un clic
+          sul cerchio Play o sulla scritta Press Play. Il mute non avvia il gioco: se in quel fotogramma
+          hai cambiato l’audio, il titolo aspetta il comando successivo.</p>
+      </div>
+      <pre class="bd-code"><code>function startPressed(input) {
+  if (!input) return false;
+  if (input.wasPressed('Enter') || input.wasPressed('NumpadEnter') || input.wasPressed('Space')) return true;
+  return !!(input.mouse && input.mouse.wasPressed && hitPlay(input.mouse.x, input.mouse.y));
+}</code></pre>
+      <p class="bd-caption">Il clic vale solo sul pulsante o sulla scritta, non su tutto il canvas.</p>
+
+      <h3>Livello 01 oppure mappa</h3>
+      <div class="bd-prose">
+        <p>Senza un livello di prova nell’indirizzo, <code>START_SCENE</code> vale <code>world-map</code>.
+          Se non hai ancora completato un livello, Play salta la mappa e apre la prima scena di
+          <code>LEVELS</code>. Dopo il primo livello completato, Play apre la mappa.</p>
+        <p>Con <code>?level=2</code> Play va dritto a quel livello. Se la scena scelta non esiste, perché
+          il livello non si è caricato, il gioco apre la mappa: lì c’è il messaggio e si può riprovare.</p>
+        <p>Il passaggio usa la dissolvenza nera di 400 millisecondi. Durante la dissolvenza il titolo non
+          accetta un altro Play.</p>
+      </div>
+      <pre class="bd-code"><code>function playScene(game) {
+  const scene = START_SCENE === 'world-map' && clearedLevels() === 0 ? LEVELS[0].scene : START_SCENE;
+  return game.scenes.has(scene) ? scene : 'world-map';
+}
+
+transition.to(playScene(game), { duration: 400, color: '#000000' });</code></pre>
+      <p class="bd-caption">I nuovi giocatori partono dal livello 01. Chi ha già finito un livello vede la mappa.</p>
+    </section>
+
+    <section class="bd-section" id="bd-music" aria-labelledby="bd-music-title">
+      <p class="bd-kicker">Musica</p>
+      <h2 id="bd-music-title">Traccia del titolo, sblocco audio e mute</h2>
+      <div class="bd-prose">
+        <p>I browser tengono l’audio chiuso fino al primo tasto o tocco. <code>title.js</code> aspetta
+          <code>game.audio.unlocked</code> e solo allora avvia la musica del titolo, a volume
+          <code>0.5</code>. Così la traccia non resta in coda e non si sovrappone alla musica del livello.</p>
+        <p>La mappa riusa lo stesso volume: importa <code>TITLE_MUSIC_VOLUME</code> da questo file.
+          Il mute si cambia con <code>M</code> o con il pulsante in alto a destra. La scelta resta
+          salvata, come nel resto del gioco.</p>
+      </div>
+      <pre class="bd-code"><code>export const TITLE_MUSIC_VOLUME = 0.5;
+
+if (game.audio && game.audio.unlocked) playMusic(game, musicTrack, TITLE_MUSIC_VOLUME);</code></pre>
+      <p class="bd-caption">La musica del titolo parte dopo il primo gesto del giocatore, non appena si apre la pagina.</p>
+      <p class="bd-note">Per vedere il risultato apri la <a href="https://antonioprosperi2-svg.github.io/Billy-Debug/"
+          target="_blank" rel="noopener">demo live</a>. Il codice completo è nel <a
+          href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">repository
+          GitHub</a>.</p>
+    </section>
+
+    <section class="bd-section" id="bd-phone" aria-labelledby="bd-phone-title">
+      <p class="bd-kicker">Telefono</p>
+      <h2 id="bd-phone-title">Tocco su Play e pulsanti nascosti</h2>
+      <div class="bd-prose">
+        <p>Sul telefono il tocco arriva come un clic del mouse. Si tocca Play o Press Play, come sulla
+          demo. I pulsanti di camminata e salto restano nascosti finché la title screen è aperta.
+          Quando si esce, <code>exit()</code> li rende di nuovo visibili per il livello.</p>
+        <p>Il primo tocco sul gioco può nascondere le barre del browser: quella parte sta in
+          <code>main.js</code> e in <code>style.css</code>. Qui conta solo che il titolo si possa
+          avviare con il dito, in orizzontale.</p>
+      </div>
+      <pre class="bd-code"><code>exit() {
+  if (touchControls) touchControls.hidden = false;
+}</code></pre>
+      <p class="bd-caption">Uscendo dal titolo, i controlli touch tornano disponibili per il livello.</p>
+    </section>
+
+    <section class="bd-cta" id="bd-next" aria-labelledby="bd-next-title">
+      <div class="bd-cta-box">
+        <p class="bd-kicker">Navigazione</p>
+        <h2 id="bd-next-title">Prossimo file: world-map.js — in arrivo</h2>
+        <p>La guida successiva racconterà <code>src/world-map.js</code>: mappa dei livelli, lucchetti e
+          scelta del livello. Intanto puoi tornare a <code>main.js</code> o alla home.</p>
+        <div class="bd-pager">
+          <!-- Incolla qui l'URL WordPress della guida main.js -->
+          <a class="bd-btn bd-btn-prev" href="">← main.js</a>
+          <a class="bd-btn bd-btn-site" href="https://beeenginejs.com/billydebug/platform-2d/">Billy-Debug Home</a>
+        </div>
+        <div class="bd-cta-links">
+          <a class="bd-btn bd-btn-play" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank"
+            rel="noopener">Gioca alla demo live</a>
+          <a class="bd-btn bd-btn-git" href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank"
+            rel="noopener">Apri il repository GitHub</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</section>

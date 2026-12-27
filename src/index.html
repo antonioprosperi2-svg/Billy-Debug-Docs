@@ -587,7 +587,8 @@
         <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/style-css/">style.css</a>
         <!-- Incolla qui l'URL WordPress della guida main.js -->
         <a class="bd-file-chip" href="">main.js</a>
-        <span class="bd-file-chip is-soon">title.js</span>
+        <!-- Incolla qui l'URL WordPress della guida title.js -->
+        <a class="bd-file-chip" href="">title.js</a>
         <span class="bd-file-chip is-soon">level.js</span>
         <span class="bd-file-chip is-soon">billy.js</span>
         <span class="bd-file-chip is-soon">mappe</span>
@@ -602,7 +603,7 @@
       <div class="bd-prose">
         <p><code>index.html</code> è l’entry point del gioco. Non contiene la logica di Billy, delle piattaforme o della
           mappa Tiled. Contiene la struttura della pagina: titolo, canvas, legenda dei comandi e i collegamenti ai file
-          che fanno partire il livello 01, Boot Sequence.</p>
+          che fanno partire BeeEngine. Il gioco apre poi la title screen.</p>
         <p>Il browser legge questo file per primo. Da qui scopre dove si trova il foglio di stile
           <code>src/style.css</code>, dove si trova BeeEngine e quale modulo deve eseguire: <code>src/main.js</code>.
           Senza questa pagina il canvas non esiste e il motore non ha un posto in cui disegnare.
@@ -610,7 +611,7 @@
         <p>Il file va aperto tramite un server locale, per esempio <code>npm start</code> oppure Live Server. Un
           indirizzo <code>file://</code> non carica i moduli ES e la import map.</p>
       </div>
-      <p class="bd-note">Versione documentata: Billy Debug 0.1.7, costruito con BeeEngine 2.15.0. Il gioco è giocabile
+      <p class="bd-note">Versione documentata: Billy Debug 0.1.46, costruito con BeeEngine 2.15.0. Il gioco è giocabile
         su PC e, in orizzontale, sul telefono.</p>
     </section>
 
@@ -644,30 +645,32 @@
       <div class="bd-prose">
         <p><code>manifest.webmanifest</code> permette di aggiungere Billy Debug alla schermata Home. Il manifest chiede
           schermo intero e orientamento orizzontale, così il gioco si apre senza le barre del browser.
-          <code>apple-touch-icon</code> punta a <code>assets/billy.png</code>, lo stesso foglio sprite usato dal
-          personaggio.
+          <code>rel="icon"</code> e <code>apple-touch-icon</code> puntano a <code>assets/favicon.png</code>, l’icona
+          della scheda e della schermata Home.
         </p>
         <p>Il CSS del gioco sta in un file separato: <code>src/style.css</code>. <code>index.html</code> lo collega con
           un solo <code>&lt;link rel="stylesheet"&gt;</code>. In questo modo la struttura HTML resta leggibile e lo
           stile può cambiare senza toccare il canvas.</p>
       </div>
       <pre class="bd-code"><code>  &lt;link rel="manifest" href="manifest.webmanifest"&gt;
-  &lt;link rel="apple-touch-icon" href="assets/billy.png"&gt;
+  &lt;link rel="icon" type="image/png" href="assets/favicon.png"&gt;
+  &lt;link rel="apple-touch-icon" href="assets/favicon.png"&gt;
   &lt;link rel="stylesheet" href="src/style.css"&gt;</code></pre>
-      <p class="bd-caption">I tre collegamenti del documento: manifest, icona Home e foglio di stile.</p>
+      <p class="bd-caption">I collegamenti del documento: manifest, icona della scheda, icona Home e foglio di stile.</p>
 
       <h3>Import map di BeeEngine</h3>
       <div class="bd-prose">
         <p>La import map dice al browser che il nome <code>beeengine</code> corrisponde al file
-          <code>./node_modules/beeengine/BeeEngine.js</code>. Così <code>src/main.js</code> può scrivere
-          <code>import { BeeEngine, BeeTilemapLoader } from 'beeengine'</code> senza un bundler. La mappa deve stare
-          nella pagina prima del modulo che la usa.
+          <code>./node_modules/beeengine/BeeEngine.js</code>. La voce <code>beeengine/plugins</code> punta ai plugin
+          del motore, per esempio <code>BeeDialogue</code>. Così i moduli del gioco possono importare BeeEngine senza
+          un bundler. La mappa deve stare nella pagina prima del modulo che la usa.
         </p>
       </div>
       <pre class="bd-code"><code>  &lt;script type="importmap"&gt;
   {
     "imports": {
-      "beeengine": "./node_modules/beeengine/BeeEngine.js"
+      "beeengine": "./node_modules/beeengine/BeeEngine.js",
+      "beeengine/plugins": "./node_modules/beeengine/src/plugins/index.js"
     }
   }
   &lt;/script&gt;
@@ -702,13 +705,12 @@
       <h3>Intestazione del gioco</h3>
       <div class="bd-prose">
         <p>L’header presenta il progetto: BeeEngine e BeeLadybug, il titolo <code>Billy Debug</code> e una riga che
-          spiega questa build. In 0.1.7 Billy cammina e salta. La chiave inglese arriverà dopo.</p>
+          spiega il gioco. Billy attraversa livelli fatti di codice e sistema i bug con la chiave inglese.</p>
       </div>
       <pre class="bd-code"><code>  &lt;header class="site-header"&gt;
     &lt;p class="eyebrow"&gt;BeeEngine · BeeLadybug&lt;/p&gt;
     &lt;h1&gt;Billy Debug&lt;/h1&gt;
-    &lt;p class="tagline"&gt;Billy crosses a level made of code. The wrench comes later. This build is the first place he can
-      walk.&lt;/p&gt;
+    &lt;p class="tagline"&gt;Billy crosses levels made of code and fixes bugs with his wrench.&lt;/p&gt;
   &lt;/header&gt;</code></pre>
       <p class="bd-caption">L’intestazione racconta il gioco prima ancora che il canvas sia pronto.</p>
 
@@ -717,24 +719,28 @@
         <p>Il cuore della pagina è <code>&lt;canvas id="game" width="960" height="540"&gt;</code>. BeeEngine disegna qui
           il livello, Billy e i pulsanti touch. Le misure interne restano 960×540: il CSS scala il riquadro, il motore
           continua a lavorare su quella risoluzione.</p>
-        <p><code>tabindex="0"</code> rende il canvas raggiungibile da tastiera. <code>aria-label</code> spiega come
-          giocare su PC e su telefono. Sotto il canvas, <code>#status</code> mostra “Loading Billy…” finché
-          <code>main.js</code> non ha caricato sprite, sfondo e mappa. Poi lo stato viene nascosto.
+        <p><code>tabindex="0"</code> rende il canvas raggiungibile da tastiera. <code>aria-label</code> spiega Play,
+          la mappa e i comandi su PC e su telefono. Sotto il canvas, <code>#status</code> mostra “Loading Billy…”
+          finché <code>main.js</code> non ha caricato i file condivisi e il primo livello. Poi lo stato viene nascosto.
         </p>
       </div>
       <pre class="bd-code"><code>  &lt;main&gt;
     &lt;div class="stage"&gt;
       &lt;canvas id="game" width="960" height="540" tabindex="0"
-        aria-label="Billy Debug, level one. On a PC, click the game and use the keyboard. On a phone, turn to landscape and use the arrows and the action button on the game."&gt;&lt;/canvas&gt;
+        aria-label="Billy Debug. Press Play, Enter, or Space on the title screen. After level 1, choose a level on the map. On a PC, click the game and use the keyboard. On a phone, turn to landscape. Walk with the bottom-left ◄ and ► buttons, and jump with the bottom-right ↑ button."&gt;&lt;/canvas&gt;
       &lt;p id="status" role="status"&gt;Loading Billy…&lt;/p&gt;
     &lt;/div&gt;</code></pre>
       <p class="bd-caption">Il palco di gioco: canvas accessibile e messaggio di caricamento.</p>
 
       <h3>Comandi da PC e da telefono</h3>
       <div class="bd-prose">
-        <p>La sezione <code>.controls</code> è la legenda. Su PC bisogna cliccare il gioco, poi usare frecce o A/D per
-          camminare e Spazio, freccia su o W per saltare. Su telefono si gira lo schermo in orizzontale: il primo tocco
-          nasconde le barre del browser, poi si usano le frecce a schermo e il pulsante azione.</p>
+        <p>La sezione <code>.controls</code> è la legenda. Su PC si preme Play, Enter o Spazio sulla title screen.
+          Senza livelli completati si parte dal livello 01; dopo il primo livello completato Play apre la mappa.
+          Poi frecce o A/D per camminare, Spazio, freccia su o W per saltare, Esc per la pausa. Dal livello 02 c’è
+          anche il doppio salto. Su telefono si gira lo schermo in orizzontale: il primo tocco nasconde le barre del
+          browser, poi si usano i pulsanti sul canvas e il tasto pausa in alto a destra. Tenendo premuti insieme
+          camminata e salto si salta mentre si cammina. In verticale la pagina chiede di girare il telefono. Dalla
+          schermata Home il gioco si apre senza le barre del browser.</p>
         <p>I tasti sono scritti con <code>&lt;kbd&gt;</code>, così si distinguono dal testo normale. La sezione è
           etichettata da <code>aria-labelledby="controls-heading"</code>.</p>
       </div>
@@ -742,15 +748,24 @@
       &lt;h2 id="controls-heading"&gt;Controls&lt;/h2&gt;
       &lt;p&gt;On a PC, click the game, then:&lt;/p&gt;
       &lt;ul&gt;
+        &lt;li&gt;Click Play, or press &lt;kbd&gt;Enter&lt;/kbd&gt; or &lt;kbd&gt;Space&lt;/kbd&gt; — start level 01, or open the level map once you have completed a level&lt;/li&gt;
+        &lt;li&gt;On the map, click a level, or use &lt;kbd&gt;←&lt;/kbd&gt; &lt;kbd&gt;→&lt;/kbd&gt; and &lt;kbd&gt;Enter&lt;/kbd&gt;&lt;/li&gt;
         &lt;li&gt;&lt;kbd&gt;←&lt;/kbd&gt; &lt;kbd&gt;→&lt;/kbd&gt; or &lt;kbd&gt;A&lt;/kbd&gt; &lt;kbd&gt;D&lt;/kbd&gt; — walk&lt;/li&gt;
         &lt;li&gt;&lt;kbd&gt;Space&lt;/kbd&gt; — jump&lt;/li&gt;
         &lt;li&gt;&lt;kbd&gt;↑&lt;/kbd&gt; and &lt;kbd&gt;W&lt;/kbd&gt; also jump&lt;/li&gt;
+        &lt;li&gt;From level 02, press jump again in the air — double jump&lt;/li&gt;
+        &lt;li&gt;&lt;kbd&gt;Space&lt;/kbd&gt; or &lt;kbd&gt;Enter&lt;/kbd&gt; advances Billy's intro dialogue&lt;/li&gt;
+        &lt;li&gt;&lt;kbd&gt;Esc&lt;/kbd&gt; — pause and resume&lt;/li&gt;
       &lt;/ul&gt;
       &lt;p&gt;On a phone, turn it to landscape. The first touch on the game hides the browser bars. Then use the buttons on the game:&lt;/p&gt;
       &lt;ul&gt;
-        &lt;li&gt;On-screen &lt;kbd&gt;←&lt;/kbd&gt; &lt;kbd&gt;→&lt;/kbd&gt; — walk&lt;/li&gt;
-        &lt;li&gt;On-screen action button — jump&lt;/li&gt;
+        &lt;li&gt;Tap Play. Once you have completed a level, tap a level on the map&lt;/li&gt;
+        &lt;li&gt;Bottom-left &lt;kbd&gt;◄&lt;/kbd&gt; &lt;kbd&gt;►&lt;/kbd&gt; — walk&lt;/li&gt;
+        &lt;li&gt;Bottom-right &lt;kbd&gt;↑&lt;/kbd&gt; — jump&lt;/li&gt;
+        &lt;li&gt;Tap the game or press &lt;kbd&gt;↑&lt;/kbd&gt; to advance the intro dialogue&lt;/li&gt;
+        &lt;li&gt;Tap the pause button at the top right to stop the game&lt;/li&gt;
       &lt;/ul&gt;
+      &lt;p&gt;Hold a walk button and the jump button together to jump while walking. In portrait, the page asks you to turn the phone sideways. Add Billy Debug to the home screen to open it without the browser bars.&lt;/p&gt;
     &lt;/section&gt;
   &lt;/main&gt;</code></pre>
       <p class="bd-caption">La legenda resta nella pagina del gioco. Su telefono in orizzontale il CSS la nasconde,
@@ -761,15 +776,15 @@
       <p class="bd-kicker">Chiusura</p>
       <h2 id="bd-boot-title">Footer di versione e avvio del modulo src/main.js</h2>
       <div class="bd-prose">
-        <p>Il footer non avvia il gioco. Mostra la versione pubblicata: Billy Debug 0.1.7 e BeeEngine 2.15.0. Serve a
+        <p>Il footer non avvia il gioco. Mostra la versione pubblicata: Billy Debug 0.1.46 e BeeEngine 2.15.0. Serve a
           chi apre la demo e vuole sapere quale build sta giocando.</p>
         <p>L’ultima riga del body è lo script che fa partire tutto. <code>type="module"</code> carica
           <code>src/main.js</code> come modulo ES. Da lì il gioco importa BeeEngine, legge la import map, prende il
-          canvas <code>#game</code> e avvia il livello 01.
+          canvas <code>#game</code> e apre la title screen.
         </p>
       </div>
       <pre class="bd-code"><code>  &lt;footer class="site-footer"&gt;
-    &lt;p&gt;Billy Debug 0.1.7 · built with BeeEngine 2.15.0&lt;/p&gt;
+    &lt;p&gt;Billy Debug 0.1.46 · built with BeeEngine 2.15.0&lt;/p&gt;
   &lt;/footer&gt;
 
   &lt;script type="module" src="src/main.js"&gt;&lt;/script&gt;
@@ -780,9 +795,9 @@
         <p>L’ordine conta. Prima il browser costruisce canvas e status, poi esegue <code>main.js</code>. Se lo script
           partisse prima del canvas, <code>document.getElementById('game')</code> non troverebbe il palco e Billy non
           potrebbe partire.</p>
-        <p>Dopo l’avvio, <code>main.js</code> carica <code>assets/billy.png</code>, <code>assets/bg-level1.png</code> e
-          <code>maps/livell1.json</code>. Quei file non sono scritti dentro <code>index.html</code>: la pagina si limita
-          a offrire il canvas e a chiamare il modulo.
+        <p>Dopo l’avvio, <code>main.js</code> carica i file condivisi, come <code>assets/billy.png</code> e le immagini
+          della title screen, e il livello che stai per aprire. Quei file non sono scritti dentro
+          <code>index.html</code>: la pagina si limita a offrire il canvas e a chiamare il modulo.
         </p>
       </div>
       <p class="bd-note">Per vedere il risultato apri la <a href="https://antonioprosperi2-svg.github.io/Billy-Debug/"
