@@ -19,17 +19,24 @@ Billy-Debug-Docs/
 └── src/
     ├── index.html           Ready: Italian guide to the game index.html entry point
     ├── style.html           Ready: Italian guide to the game style.css layout and mobile UI
-    ├── mainjs.html          BeeEngine boot, asset preload, and level start
-    ├── level.html           Level 01, parallax, camera, controls, collisions
+    ├── mainjs.html          Ready: Italian guide to the game main.js boot, loading, and scenes
+    ├── level.html           Level play, camera, HUD, collisions
     ├── billy.html           Billy character, spritesheet, animations, hitbox
     ├── circuit-platform.html Platforms, solid tiles, and circuit mechanics
     └── livell1json.html     Tiled JSON map and BeeTilemapLoader
 ```
 
-`billy-debug-home.html` is the welcome page: a fixed top navigation bar, origin story, interactive RPG-style intro, and a map of the seven source-file guides. `src/index.html` is ready: it documents the game `index.html` entry point, head metadata, canvas stage, controls legend, and `src/main.js` bootstrap. `src/style.html` is ready: it documents `src/style.css`, including the desktop page layout, canvas stage, portrait rotate hint, and landscape fullscreen rules. Ready guides include a file chip row and previous/next buttons so readers can move between published pages without returning to the home map. Empty `href=""` attributes are placeholders for the WordPress URLs, to be filled after each page is published. The other files in `src/` are reserved for the remaining guides and will be written one by one.
+`billy-debug-home.html` is the welcome page: a fixed top navigation bar, origin story, interactive RPG-style intro, and a grouped map of the current game files. The map follows Billy Debug 0.1.46: page and style, boot, scenes, character and world, then data and loading.
+
+`src/index.html` is ready: it documents the game `index.html` entry point. Its body still describes an earlier build and will be refreshed after the new guides. `src/style.html` is ready: it documents `src/style.css`. `src/mainjs.html` is ready: it documents `src/main.js` on version 0.1.46, including BeeEngine boot, shared asset loading, phone viewport variables, and the title, map, and level-clear scenes.
+
+Ready guides include a file chip row and previous/next buttons so readers can move between published pages without returning to the home map. Empty `href=""` attributes are placeholders for the WordPress URLs, to be filled after each page is published. Each new guide records the game version it describes. A page is updated when that source file changes, not on every version bump.
+
+The other files in `src/` are reserved for the remaining guides and will be written one by one. New modules that do not yet have a reserved HTML file are listed on the home map as coming soon.
 
 ## How to publish
 
 1. Open the matching `billydebug` post on beeenginejs.com.
 2. Paste the full contents of the HTML file into one Custom HTML block.
 3. The snippet hides the GeneratePress site header and entry title on `single-billydebug` pages, then pins its own fixed top bar to the viewport. The theme footer can stay.
+4. After publishing, paste the live URL into the empty `href=""` links on the home page and on the neighbouring guides.

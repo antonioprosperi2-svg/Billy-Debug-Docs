@@ -1,0 +1,792 @@
+<!-- Billy Debug docs: main.js. Paste this whole file into one Custom HTML block.
+     WordPress custom post type: billydebug. No html/head/body tags. -->
+<section class="bd-doc-root" id="bd-top" lang="it">
+  <style>
+    .bd-doc-root {
+      --bd-bg: #07111a;
+      --bd-panel: #0d1b26;
+      --bd-emerald: #2ee6a6;
+      --bd-cyan: #38bdf8;
+      --bd-yellow: #facc15;
+      --bd-red: #ef4444;
+      --bd-text: #e6f4f1;
+      --bd-muted: #9ec4bc;
+      --bd-line: rgba(46, 230, 166, 0.28);
+      --bd-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --bd-radius: 18px;
+      --bd-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+      --bd-max: 72rem;
+      --bd-topbar-h: 3.5rem;
+
+      box-sizing: border-box;
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      margin-top: 0;
+      padding: 0 0 3.5rem;
+      padding-top: calc(var(--bd-topbar-h) + 1.5rem);
+      color: var(--bd-text);
+      font-family: var(--bd-font);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      background-color: var(--bd-bg);
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(ellipse at 90% 12%, rgba(46, 230, 166, 0.1), transparent 38%),
+        linear-gradient(180deg, #0a1824 0%, var(--bd-bg) 28%, #061018 100%);
+    }
+
+    .bd-doc-root *,
+    .bd-doc-root *::before,
+    .bd-doc-root *::after {
+      box-sizing: border-box;
+    }
+
+    .bd-doc-root h1,
+    .bd-doc-root h2,
+    .bd-doc-root h3,
+    .bd-doc-root p,
+    .bd-doc-root ul,
+    .bd-doc-root ol,
+    .bd-doc-root figure,
+    .bd-doc-root pre {
+      margin: 0;
+    }
+
+    .bd-doc-root a {
+      color: var(--bd-cyan);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    .bd-doc-root a:hover {
+      color: var(--bd-emerald);
+    }
+
+    .bd-doc-root a:focus-visible {
+      outline: 3px solid var(--bd-yellow);
+      outline-offset: 3px;
+    }
+
+    .bd-doc-root a.bd-btn {
+      text-decoration: none;
+    }
+
+    .bd-doc-root a.bd-btn-play,
+    .bd-doc-root a.bd-btn-play:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-btn-git {
+      color: var(--bd-text);
+    }
+
+    .bd-doc-root a.bd-btn-git:hover {
+      color: var(--bd-cyan);
+    }
+
+    .bd-doc-root a.bd-btn-site,
+    .bd-doc-root a.bd-btn-site:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-btn-next,
+    .bd-doc-root a.bd-btn-next:hover,
+    .bd-doc-root a.bd-btn-prev,
+    .bd-doc-root a.bd-btn-prev:hover {
+      color: #07111a;
+    }
+
+    .bd-doc-root a.bd-file-chip,
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      text-decoration: none;
+    }
+
+    body.single-billydebug {
+      overflow-x: clip;
+    }
+
+    body.single-billydebug .site-header,
+    body.single-billydebug .entry-header {
+      display: none;
+    }
+
+    body.single-billydebug .inside-article,
+    body.single-billydebug .entry-content {
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+
+    .bd-doc-root code {
+      font-family: var(--bd-mono);
+      font-size: 0.92em;
+      color: var(--bd-emerald);
+      background: rgba(13, 27, 38, 0.9);
+      border: 1px solid var(--bd-line);
+      border-radius: 6px;
+      padding: 0.08em 0.38em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .bd-wrap {
+      width: min(var(--bd-max), calc(100% - 2rem));
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .bd-kicker {
+      margin: 0 0 0.45rem;
+      color: var(--bd-emerald);
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .bd-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      max-width: 100%;
+      height: var(--bd-topbar-h);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0 1.25rem;
+      background: rgba(7, 17, 26, 0.82);
+      border-bottom: 1px solid rgba(46, 230, 166, 0.55);
+      box-shadow: 0 1px 0 rgba(56, 189, 248, 0.35), 0 10px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    body.admin-bar .bd-topbar {
+      top: 32px;
+    }
+
+    .bd-doc-root [id] {
+      scroll-margin-top: calc(var(--bd-topbar-h) + 0.75rem);
+    }
+
+    body.admin-bar .bd-doc-root [id] {
+      scroll-margin-top: calc(var(--bd-topbar-h) + 32px + 0.75rem);
+    }
+
+    .bd-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.2rem;
+      width: 100%;
+      max-width: var(--bd-max);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    .bd-topbar-brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      padding: 0.28rem 0.7rem;
+      color: #07111a;
+      background: var(--bd-yellow);
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .bd-doc-root a.bd-topbar-brand,
+    .bd-doc-root a.bd-topbar-brand:hover {
+      color: #07111a;
+      text-decoration: none;
+    }
+
+    .bd-topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem 0.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bd-topbar-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.7rem;
+      color: var(--bd-text);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .bd-doc-root .bd-topbar-links a {
+      color: var(--bd-text);
+    }
+
+    .bd-doc-root .bd-topbar-links a:hover,
+    .bd-doc-root .bd-topbar-links a:focus-visible {
+      color: var(--bd-yellow);
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .bd-hero {
+      padding: 0 0 1.4rem;
+    }
+
+    .bd-hero-copy {
+      width: min(var(--bd-max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .bd-title {
+      color: var(--bd-yellow);
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
+    }
+
+    .bd-lead {
+      margin-top: 0.7rem;
+      max-width: 44rem;
+      color: var(--bd-muted);
+      font-size: 1.08rem;
+    }
+
+    .bd-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.15rem;
+      max-width: 100%;
+    }
+
+    .bd-file-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--bd-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .bd-doc-root a.bd-file-chip {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-doc-root a.bd-file-chip:hover,
+    .bd-doc-root a.bd-file-chip:focus-visible {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-file-chip.is-current {
+      color: #07111a;
+      background: var(--bd-yellow);
+    }
+
+    .bd-file-chip.is-soon {
+      color: var(--bd-muted);
+      background: rgba(13, 27, 38, 0.9);
+      border: 1px solid var(--bd-line);
+    }
+
+    .bd-section {
+      padding: 2.4rem 0 0.4rem;
+    }
+
+    .bd-section h2 {
+      color: var(--bd-yellow);
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-section h3 {
+      margin-top: 1.35rem;
+      color: var(--bd-emerald);
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .bd-prose {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+      max-width: 48rem;
+      color: var(--bd-text);
+    }
+
+    .bd-prose ul,
+    .bd-prose ol {
+      padding-left: 1.2rem;
+    }
+
+    .bd-prose li+li {
+      margin-top: 0.35rem;
+    }
+
+    .bd-note {
+      margin-top: 1.2rem;
+      padding: 0.95rem 1.05rem;
+      color: var(--bd-text);
+      background: var(--bd-panel);
+      border-left: 4px solid var(--bd-emerald);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .bd-code {
+      margin-top: 1rem;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 1rem 1.05rem;
+      color: #d7ffe8;
+      background: #061018;
+      border: 1px solid var(--bd-line);
+      border-radius: 14px;
+      box-shadow: var(--bd-shadow);
+      font-family: var(--bd-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+
+    .bd-code code {
+      display: block;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      white-space: pre;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .bd-caption {
+      margin-top: 0.45rem;
+      color: var(--bd-muted);
+      font-size: 0.92rem;
+    }
+
+    .bd-cta {
+      margin-top: 2.8rem;
+      padding: 1.4rem 0 0.2rem;
+    }
+
+    .bd-cta-box {
+      display: grid;
+      gap: 1rem;
+      max-width: 100%;
+      padding: 1.3rem 1.25rem;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(239, 68, 68, 0.12), transparent 32%),
+        var(--bd-panel);
+      border: 1px solid var(--bd-line);
+      border-radius: 20px;
+    }
+
+    .bd-cta-box h2 {
+      color: var(--bd-yellow);
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    }
+
+    .bd-cta-box p {
+      color: var(--bd-muted);
+    }
+
+    .bd-cta-links,
+    .bd-pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .bd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-height: 2.7rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .bd-btn-play {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-btn-play:hover {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-btn-git {
+      color: var(--bd-text);
+      background: transparent;
+      border: 1px solid var(--bd-cyan);
+    }
+
+    .bd-btn-git:hover {
+      color: var(--bd-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .bd-btn-site {
+      color: #07111a;
+      background: var(--bd-yellow);
+    }
+
+    .bd-btn-site:hover {
+      color: #07111a;
+      background: #fde047;
+    }
+
+    .bd-btn-next {
+      color: #07111a;
+      background: var(--bd-emerald);
+    }
+
+    .bd-btn-next:hover {
+      color: #07111a;
+      background: #5cf0bb;
+    }
+
+    .bd-btn-prev {
+      color: #07111a;
+      background: var(--bd-cyan);
+    }
+
+    .bd-btn-prev:hover {
+      color: #07111a;
+      background: #7dd3fc;
+    }
+
+    @media (max-width: 782px) {
+      body.admin-bar .bd-topbar {
+        top: 46px;
+      }
+
+      body.admin-bar .bd-doc-root [id] {
+        scroll-margin-top: calc(var(--bd-topbar-h) + 46px + 0.75rem);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .bd-doc-root {
+        padding-top: 8rem;
+      }
+
+      .bd-doc-root [id] {
+        scroll-margin-top: 8.5rem;
+      }
+
+      body.admin-bar .bd-doc-root {
+        padding-top: calc(8rem + 46px);
+      }
+
+      body.admin-bar .bd-doc-root [id] {
+        scroll-margin-top: calc(8.5rem + 46px);
+      }
+
+      .bd-topbar {
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.65rem;
+      }
+
+      .bd-topbar-inner {
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.35rem 0.65rem;
+        height: auto;
+      }
+
+      .bd-topbar-brand {
+        font-size: 0.7rem;
+        padding: 0.22rem 0.58rem;
+      }
+
+      .bd-topbar-links {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.18rem 0.08rem;
+        overflow: visible;
+      }
+
+      .bd-topbar-links a {
+        padding: 0.24rem 0.34rem;
+        font-size: 0.76rem;
+      }
+
+      .bd-cta-links,
+      .bd-pager {
+        flex-direction: column;
+      }
+
+      .bd-btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+
+  <nav class="bd-topbar" aria-label="Navigazione documentazione main.js">
+    <div class="bd-topbar-inner">
+      <a class="bd-topbar-brand" href="https://beeenginejs.com/billydebug/platform-2d/">Billy Debug</a>
+      <ul class="bd-topbar-links">
+        <li><a href="https://beeenginejs.com/billydebug/platform-2d/">← Billy-Debug Home</a></li>
+        <li><a href="#bd-ruolo">Ruolo</a></li>
+        <li><a href="#bd-boot">Avvio</a></li>
+        <li><a href="#bd-load">Carico</a></li>
+        <li><a href="#bd-phone">Telefono</a></li>
+        <li><a href="#bd-scenes">Scene</a></li>
+        <li><a href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank" rel="noopener">Demo</a></li>
+        <li><a href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="bd-hero">
+    <div class="bd-hero-copy">
+      <p class="bd-kicker">Documentazione · main.js</p>
+      <h1 class="bd-title">main.js: avvio, carico e scene</h1>
+      <p class="bd-lead">Questa pagina spiega il file <code>src/main.js</code> di Billy Debug. È il modulo che accende
+        BeeEngine, carica immagini e suoni, prepara il telefono e apre la title screen.</p>
+      <nav class="bd-files" aria-label="Guide dei file di Billy Debug">
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/index-html/">index.html</a>
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/style-css/">style.css</a>
+        <span class="bd-file-chip is-current" aria-current="page">main.js</span>
+        <span class="bd-file-chip is-soon">title.js</span>
+        <span class="bd-file-chip is-soon">level.js</span>
+        <span class="bd-file-chip is-soon">billy.js</span>
+        <span class="bd-file-chip is-soon">mappe</span>
+      </nav>
+    </div>
+  </header>
+
+  <article class="bd-wrap">
+    <section class="bd-section" id="bd-ruolo" aria-labelledby="bd-ruolo-title">
+      <p class="bd-kicker">A cosa serve</p>
+      <h2 id="bd-ruolo-title">Cosa fa main.js in Billy Debug</h2>
+      <div class="bd-prose">
+        <p><code>src/main.js</code> è il punto in cui il gioco prende vita. Non disegna Billy e non legge la mappa
+          Tiled da solo. Crea BeeEngine sul canvas, carica i file condivisi, prepara telefono e audio, poi registra
+          le scene e parte dalla title screen.</p>
+        <p><code>index.html</code> lo chiama con
+          <code>&lt;script type="module" src="src/main.js"&gt;</code>. Da lì il file importa BeeEngine, il plugin
+          <code>BeeTransition</code> e i moduli del gioco: livelli, title, mappa, controlli touch.</p>
+        <p>I dettagli di Billy, dei nemici, della pausa e delle mappe stanno nei loro file. Qui conta l’ordine di
+          avvio: prima il canvas, poi i file, poi le scene.</p>
+      </div>
+      <p class="bd-note">Versione documentata: Billy Debug 0.1.46, costruito con BeeEngine 2.15.0. Il gioco è giocabile
+        su PC e, in orizzontale, sul telefono.</p>
+    </section>
+
+    <section class="bd-section" id="bd-boot" aria-labelledby="bd-boot-title">
+      <p class="bd-kicker">Avvio</p>
+      <h2 id="bd-boot-title">Import, canvas e BeeEngine</h2>
+      <div class="bd-prose">
+        <p>In cima al file ci sono gli import. <code>beeengine</code> arriva dalla import map di
+          <code>index.html</code>. <code>BeeTransition</code> è un plugin: serve alle dissolvenze tra una scena e
+          l’altra. Gli altri import sono moduli locali.</p>
+      </div>
+      <pre class="bd-code"><code>import { BeeEngine } from 'beeengine';
+import { BeeTransition } from '../node_modules/beeengine/src/plugins/BeeTransition.js';
+import { createLevel, createLevelClear } from './level.js';
+import { createLevelLoader } from './level-loader.js';
+import { UNLOCKED_BY_ADDRESS } from './levels.js';
+import { nextLevel } from './progress.js';
+import { createTitle } from './title.js';
+import { createWorldMap } from './world-map.js';
+import { createTouchControls } from './touch-controls.js';</code></pre>
+      <p class="bd-caption">main.js collega il motore, le scene e i controlli. Non contiene la logica di ogni file.</p>
+
+      <h3>boot()</h3>
+      <div class="bd-prose">
+        <p>L’ultima riga del file chiama <code>boot()</code>. La funzione cerca il canvas <code>#game</code>. Se manca,
+          scrive un messaggio in <code>#status</code> e si ferma. Se c’è, crea
+          <code>new BeeEngine(canvas, 960, 540)</code>, accende i controlli touch quando serve e ripristina il mute
+          salvato in <code>localStorage</code>.</p>
+        <p><code>keepGameKeys()</code> blocca frecce, Spazio, A, D e W quando il focus non è in un campo di testo.
+          Così la pagina non scorre mentre si gioca.</p>
+      </div>
+      <pre class="bd-code"><code>async function boot() {
+  keepGameKeys();
+
+  const canvas = document.getElementById('game');
+  if (!canvas) {
+    showStatus('The game canvas is missing from the page.');
+    return;
+  }
+
+  watchPhoneScreen(canvas);
+
+  const game = new BeeEngine(canvas, 960, 540);
+  game.ctx.imageSmoothingEnabled = true;
+  const touchControls = createTouchControls(game, navigator.maxTouchPoints, isTouchDevice());
+  if (game.audio && typeof game.audio.mute === 'function') {
+    game.audio.mute('master', readMuted());
+  }</code></pre>
+      <p class="bd-caption">Il motore nasce sul canvas 960×540, la stessa misura scritta in index.html.</p>
+    </section>
+
+    <section class="bd-section" id="bd-load" aria-labelledby="bd-load-title">
+      <p class="bd-kicker">Carico</p>
+      <h2 id="bd-load-title">Immagini, suoni e primo livello</h2>
+      <div class="bd-prose">
+        <p>I file condivisi partono tutti insieme con <code>loadGroup()</code>. Ci sono Billy, i bit, l’interfaccia,
+          la title, la mappa, le vite, il power-up, il finale e i suoni. Le immagini obbligatorie, come
+          <code>billy.png</code>, fermano l’avvio se mancano. Quelle opzionali possono mancare: il gioco usa un
+          disegno di riserva.</p>
+        <p>I suoni hanno un limite. Il browser apre poche connessioni insieme, quindi
+          <code>SOUNDS_AT_ONCE</code> ne carica al massimo 5. Se un suono impiega più di 4 secondi, il gioco parte
+          lo stesso. Quando il file arriva, si può usare.</p>
+      </div>
+      <pre class="bd-code"><code>const SOUND_WAIT_MS = 4000;
+const SOUNDS_AT_ONCE = 5;
+
+async function loadSound(game, name) {
+  const loading = new Promise((resolve) => {
+    waitingSounds.push(() => game.assets.loadSound(name, audioUrl(name)).catch(() => {
+      console.warn(`The sound ${name} could not be loaded.`);
+    }).then(resolve));
+  });
+  loadNextSounds();
+  await Promise.race([loading, new Promise((resolve) => setTimeout(resolve, SOUND_WAIT_MS))]);
+  return name;
+}</code></pre>
+      <p class="bd-caption">Un suono lento non tiene fermo Billy. Il gioco parte e usa il file quando è pronto.</p>
+
+      <h3>Solo il livello che serve</h3>
+      <div class="bd-prose">
+        <p><code>createLevelLoader()</code> scarica mappa, sfondo, nemici e musica di un livello solo quando serve.
+          All’avvio <code>main.js</code> carica i file condivisi e il livello che il giocatore sta per aprire:
+          il prossimo da giocare, oppure quello chiesto nell'indirizzo con <code>?level=</code>.</p>
+        <p>Se quel livello non si carica, il gioco parte comunque. La mappa mostra l’errore e permette di riprovare.
+          Gli altri livelli restano sulla mappa e si caricano quando vengono scelti.</p>
+      </div>
+      <pre class="bd-code"><code>const firstLevel = UNLOCKED_BY_ADDRESS ? UNLOCKED_BY_ADDRESS - 1 : nextLevel();
+const [files] = await Promise.all([shared, levels.load(firstLevel)]);
+if (touchControls) touchControls.buttonImages = files.touch;</code></pre>
+      <p class="bd-caption">All’avvio partono i file comuni e un solo livello, non tutte le mappe.</p>
+    </section>
+
+    <section class="bd-section" id="bd-phone" aria-labelledby="bd-phone-title">
+      <p class="bd-kicker">Telefono</p>
+      <h2 id="bd-phone-title">Finestra visibile, fullscreen e tasti</h2>
+      <div class="bd-prose">
+        <p>Su PC <code>fitVisibleScreen()</code> toglie le variabili della finestra. Sul telefono legge
+          <code>visualViewport</code> e scrive <code>--view-w</code> e <code>--view-h</code> su
+          <code>html</code>. <code>style.css</code> usa quelle misure in orizzontale, così il canvas resta 16:9
+          anche con la barra del browser ancora visibile.</p>
+        <p><code>--view-top</code> resta <code>0px</code>. Seguire lo spostamento della finestra visibile muoveva
+          tutto il disegno mentre il dito teneva il salto.</p>
+      </div>
+      <pre class="bd-code"><code>root.style.setProperty('--view-w', `${width}px`);
+root.style.setProperty('--view-h', `${height}px`);
+root.style.setProperty('--view-top', '0px');</code></pre>
+      <p class="bd-caption">main.js misura lo schermo. style.css usa quelle misure per il palco.</p>
+
+      <h3>Primo tocco e ascolto dello schermo</h3>
+      <div class="bd-prose">
+        <p><code>watchPhoneScreen()</code> ricalcola le misure a ogni resize, rotazione e cambio di fullscreen.
+          Il primo <code>touchstart</code> sul canvas chiede lo schermo intero, se il browser lo permette. Poi
+          ricalcola di nuovo, perché le barre spariscono e l’area utile cambia.</p>
+      </div>
+      <pre class="bd-code"><code>canvas.addEventListener('touchstart', () => {
+  enterFullscreenFromTouch();
+}, { passive: true });
+
+fitVisibleScreen();</code></pre>
+      <p class="bd-caption">Il primo tocco sul gioco nasconde le barre del browser, quando il telefono lo consente.</p>
+    </section>
+
+    <section class="bd-section" id="bd-scenes" aria-labelledby="bd-scenes-title">
+      <p class="bd-kicker">Scene</p>
+      <h2 id="bd-scenes-title">Title, mappa, livello e avvio</h2>
+      <div class="bd-prose">
+        <p>Quando i file sono pronti, <code>main.js</code> registra le scene. La title screen riceve logo, Billy e
+          la musica del titolo. La mappa riceve lo sfondo, i lucchetti e il caricatore dei livelli. Il livello
+          viene aggiunto dal loader, con lo stesso gruppo di file condivisi. La schermata di fine livello usa
+          i pulsanti dell’interfaccia.</p>
+        <p>Poi il gioco apre sempre <code>title</code>, nasconde <code>#status</code> e dà il focus al canvas.
+          Da lì <code>title.js</code> decide dove andare: al livello 01 se non hai ancora finito un livello,
+          alla mappa se hai già dei progressi.</p>
+      </div>
+      <pre class="bd-code"><code>game.scenes.add('title', createTitle(game, titleImages, files.billy, files.titleTrack, transition, touchControls));
+const mapImages = { ...files.worldMap, home: files.ui.home, billy: files.lives.billy };
+game.scenes.add('world-map', createWorldMap(game, levels, mapImages, files.titleTrack, transition, touchControls));
+game.scenes.add('level-clear', createLevelClear(game, files.ui, transition, run));
+game.setScene('title');
+game.start();
+hideStatus();
+canvas.focus();</code></pre>
+      <p class="bd-caption">L’avvio finisce sulla title screen. Il resto lo decidono title.js e la mappa.</p>
+
+      <h3>Se qualcosa manca</h3>
+      <div class="bd-prose">
+        <p>Se un file obbligatorio non si carica, il <code>catch</code> mostra un messaggio in
+          <code>#status</code>. Il testo ricorda di aprire la cartella con un server locale, perché un indirizzo
+          <code>file://</code> non carica i moduli ES.</p>
+      </div>
+      <pre class="bd-code"><code>} catch (error) {
+  const detail = error && error.message ? error.message : 'Unknown error';
+  showStatus(`Billy could not start. Open this folder through a local server, then reload. ${detail}`);
+}</code></pre>
+      <p class="bd-caption">Se l’avvio fallisce, il messaggio resta sopra il canvas al posto del gioco.</p>
+      <p class="bd-note">Per vedere il risultato apri la <a href="https://antonioprosperi2-svg.github.io/Billy-Debug/"
+          target="_blank" rel="noopener">demo live</a>. Il codice completo è nel <a
+          href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">repository
+          GitHub</a>.</p>
+    </section>
+
+    <section class="bd-cta" id="bd-next" aria-labelledby="bd-next-title">
+      <div class="bd-cta-box">
+        <p class="bd-kicker">Navigazione</p>
+        <h2 id="bd-next-title">Prossimo file: title.js — in arrivo</h2>
+        <p>La guida successiva racconterà <code>src/title.js</code>: title screen, Play e passaggio al livello o
+          alla mappa. Intanto puoi tornare a <code>style.css</code> o alla home.</p>
+        <div class="bd-pager">
+          <a class="bd-btn bd-btn-prev" href="https://beeenginejs.com/billydebug/style-css/">← style.css</a>
+          <a class="bd-btn bd-btn-site" href="https://beeenginejs.com/billydebug/platform-2d/">Billy-Debug Home</a>
+        </div>
+        <div class="bd-cta-links">
+          <a class="bd-btn bd-btn-play" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank"
+            rel="noopener">Gioca alla demo live</a>
+          <a class="bd-btn bd-btn-git" href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank"
+            rel="noopener">Apri il repository GitHub</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</section>

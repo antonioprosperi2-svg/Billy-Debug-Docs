@@ -475,6 +475,20 @@
       color: var(--bd-muted);
     }
 
+    .bd-map-group {
+      margin-top: 1.7rem;
+    }
+
+    .bd-map-group h3 {
+      color: var(--bd-emerald);
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+    }
+
+    .bd-map-group .bd-grid {
+      margin-top: 0.85rem;
+    }
+
     .bd-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -871,59 +885,152 @@
     <section class="bd-section" id="bd-docs-map" aria-labelledby="bd-docs-title">
       <p class="bd-kicker">Documentazione</p>
       <h2 id="bd-docs-title">Esplora il codice, file per file</h2>
-      <p class="bd-map-intro">Ogni scheda corrisponde a un file del gioco. Le guide complete arriveranno una alla volta:
-        per ora trovi la mappa, così sai dove mettere le mani quando apri il repository.</p>
-      <div class="bd-grid">
-        <article class="bd-card">
-          <div class="bd-card-top">
-            <h3 class="bd-file">src/index.html</h3>
-            <a class="bd-badge" href="https://beeenginejs.com/billydebug/index-html/">Apri</a>
-          </div>
-          <p>Struttura HTML della pagina di gioco e canvas.</p>
-        </article>
-        <article class="bd-card">
-          <div class="bd-card-top">
-            <h3 class="bd-file">src/style.html</h3>
-            <!-- Incolla qui l'URL WordPress della guida style.css -->
-            <a class="bd-badge" href="https://beeenginejs.com/billydebug/style-css/">Apri</a>
-          </div>
-          <p>Stile, layout responsive e interfaccia mobile.</p>
-        </article>
-        <article class="bd-card">
-          <div class="bd-card-top">
-            <h3 class="bd-file">src/mainjs.html</h3>
-            <span class="bd-badge">In arrivo</span>
-          </div>
-          <p>Avvio del motore BeeEngine, preload degli asset e avvio livello.</p>
-        </article>
-        <article class="bd-card">
-          <div class="bd-card-top">
-            <h3 class="bd-file">src/level.html</h3>
-            <span class="bd-badge">In arrivo</span>
-          </div>
-          <p>Livello 01, parallasse, camera, controlli e collisioni.</p>
-        </article>
-        <article class="bd-card">
-          <div class="bd-card-top">
-            <h3 class="bd-file">src/billy.html</h3>
-            <span class="bd-badge">In arrivo</span>
-          </div>
-          <p>Personaggio Billy, spritesheet, animazioni e hitbox.</p>
-        </article>
-        <article class="bd-card">
-          <div class="bd-card-top">
-            <h3 class="bd-file">src/circuit-platform.html</h3>
-            <span class="bd-badge">In arrivo</span>
-          </div>
-          <p>Piattaforme, tile solidi e meccaniche del circuito.</p>
-        </article>
-        <article class="bd-card">
-          <div class="bd-card-top">
-            <h3 class="bd-file">src/livell1json.html</h3>
-            <span class="bd-badge">In arrivo</span>
-          </div>
-          <p>Mappa Tiled JSON e caricamento con <code>BeeTilemapLoader</code>.</p>
-        </article>
+      <p class="bd-map-intro">Ogni scheda corrisponde a un file del gioco sulla versione 0.1.46. Le guide arrivano una
+        alla volta: prima pagina e avvio, poi scene, personaggio e mappe.</p>
+      <div class="bd-map-group">
+        <h3>Pagina e stile</h3>
+        <div class="bd-grid">
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">index.html</h3>
+              <a class="bd-badge" href="https://beeenginejs.com/billydebug/index-html/">Apri</a>
+            </div>
+            <p>Struttura HTML della pagina di gioco e canvas.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/style.css</h3>
+              <a class="bd-badge" href="https://beeenginejs.com/billydebug/style-css/">Apri</a>
+            </div>
+            <p>Stile, layout responsive e interfaccia mobile.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bd-map-group">
+        <h3>Avvio</h3>
+        <div class="bd-grid">
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/main.js</h3>
+              <!-- Incolla qui l'URL WordPress della guida main.js -->
+              <a class="bd-badge" href="">Apri</a>
+            </div>
+            <p>Avvio di BeeEngine, caricamento degli asset, telefono e scene iniziali.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bd-map-group">
+        <h3>Scene</h3>
+        <div class="bd-grid">
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/title.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Title screen, Play e passaggio al livello o alla mappa.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/world-map.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Mappa dei livelli, lucchetti e scelta del livello.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/level.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Livello, camera, HUD, pausa, fine livello e collisioni di gioco.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bd-map-group">
+        <h3>Personaggio e mondo</h3>
+        <div class="bd-grid">
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/billy.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Personaggio Billy, spritesheet, animazioni e hitbox.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/enemies.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Nemici del livello, movimento e scontro con Billy.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/powerup.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Energy Core e trasformazione in Robot Billy.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/pause.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Pausa, menu e ripresa del livello.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/touch-controls.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Pulsanti touch per camminare e saltare sul telefono.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/circuit-platform.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Piattaforme, tile solidi e meccaniche del circuito.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bd-map-group">
+        <h3>Dati e caricamento</h3>
+        <div class="bd-grid">
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/levels.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Elenco dei livelli, file collegati e link di prova.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/level-loader.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Caricamento di mappe, sfondi, nemici e musica di ogni livello.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">src/progress.js</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Livelli completati, sblocchi e memoria del browser.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">maps/livell1.json</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Mappa Tiled del livello 01 e caricamento con <code>BeeTilemapLoader</code>.</p>
+          </article>
+          <article class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-file">maps/livell2.json</h3>
+              <span class="bd-badge">In arrivo</span>
+            </div>
+            <p>Mappa Tiled del livello 02, Crystal Peaks.</p>
+          </article>
+        </div>
       </div>
     </section>
 
