@@ -587,7 +587,7 @@
         <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/style-css/">style.css</a>
         <span class="bd-file-chip is-current" aria-current="page">main.js</span>
         <!-- Incolla qui l'URL WordPress della guida title.js -->
-        <a class="bd-file-chip" href="">title.js</a>
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/title-js/">title.js</a>
         <span class="bd-file-chip is-soon">level.js</span>
         <span class="bd-file-chip is-soon">billy.js</span>
         <span class="bd-file-chip is-soon">mappe</span>
@@ -605,7 +605,8 @@
           le scene e parte dalla title screen.</p>
         <p><code>index.html</code> lo chiama con
           <code>&lt;script type="module" src="src/main.js"&gt;</code>. Da lì il file importa BeeEngine, il plugin
-          <code>BeeTransition</code> e i moduli del gioco: livelli, title, mappa, controlli touch.</p>
+          <code>BeeTransition</code> e i moduli del gioco: livelli, title, mappa, controlli touch.
+        </p>
         <p>I dettagli di Billy, dei nemici, della pausa e delle mappe stanno nei loro file. Qui conta l’ordine di
           avvio: prima il canvas, poi i file, poi le scene.</p>
       </div>
@@ -619,7 +620,8 @@
       <div class="bd-prose">
         <p>In cima al file ci sono gli import. <code>beeengine</code> arriva dalla import map di
           <code>index.html</code>. <code>BeeTransition</code> è un plugin: serve alle dissolvenze tra una scena e
-          l’altra. Gli altri import sono moduli locali.</p>
+          l’altra. Gli altri import sono moduli locali.
+        </p>
       </div>
       <pre class="bd-code"><code>import { BeeEngine } from 'beeengine';
 import { BeeTransition } from '../node_modules/beeengine/src/plugins/BeeTransition.js';
@@ -637,7 +639,8 @@ import { createTouchControls } from './touch-controls.js';</code></pre>
         <p>L’ultima riga del file chiama <code>boot()</code>. La funzione cerca il canvas <code>#game</code>. Se manca,
           scrive un messaggio in <code>#status</code> e si ferma. Se c’è, crea
           <code>new BeeEngine(canvas, 960, 540)</code>, accende i controlli touch quando serve e ripristina il mute
-          salvato in <code>localStorage</code>.</p>
+          salvato in <code>localStorage</code>.
+        </p>
         <p><code>keepGameKeys()</code> blocca frecce, Spazio, A, D e W quando il focus non è in un campo di testo.
           Così la pagina non scorre mentre si gioca.</p>
       </div>
@@ -668,10 +671,12 @@ import { createTouchControls } from './touch-controls.js';</code></pre>
         <p>I file condivisi partono tutti insieme con <code>loadGroup()</code>. Ci sono Billy, i bit, l’interfaccia,
           la title, la mappa, le vite, il power-up, il finale e i suoni. Le immagini obbligatorie, come
           <code>billy.png</code>, fermano l’avvio se mancano. Quelle opzionali possono mancare: il gioco usa un
-          disegno di riserva.</p>
+          disegno di riserva.
+        </p>
         <p>I suoni hanno un limite. Il browser apre poche connessioni insieme, quindi
           <code>SOUNDS_AT_ONCE</code> ne carica al massimo 5. Se un suono impiega più di 4 secondi, il gioco parte
-          lo stesso. Quando il file arriva, si può usare.</p>
+          lo stesso. Quando il file arriva, si può usare.
+        </p>
       </div>
       <pre class="bd-code"><code>const SOUND_WAIT_MS = 4000;
 const SOUNDS_AT_ONCE = 5;
@@ -709,7 +714,8 @@ if (touchControls) touchControls.buttonImages = files.touch;</code></pre>
         <p>Su PC <code>fitVisibleScreen()</code> toglie le variabili della finestra. Sul telefono legge
           <code>visualViewport</code> e scrive <code>--view-w</code> e <code>--view-h</code> su
           <code>html</code>. <code>style.css</code> usa quelle misure in orizzontale, così il canvas resta 16:9
-          anche con la barra del browser ancora visibile.</p>
+          anche con la barra del browser ancora visibile.
+        </p>
         <p><code>--view-top</code> resta <code>0px</code>. Seguire lo spostamento della finestra visibile muoveva
           tutto il disegno mentre il dito teneva il salto.</p>
       </div>
@@ -758,7 +764,8 @@ canvas.focus();</code></pre>
       <div class="bd-prose">
         <p>Se un file obbligatorio non si carica, il <code>catch</code> mostra un messaggio in
           <code>#status</code>. Il testo ricorda di aprire la cartella con un server locale, perché un indirizzo
-          <code>file://</code> non carica i moduli ES.</p>
+          <code>file://</code> non carica i moduli ES.
+        </p>
       </div>
       <pre class="bd-code"><code>} catch (error) {
   const detail = error && error.message ? error.message : 'Unknown error';
@@ -781,7 +788,7 @@ canvas.focus();</code></pre>
           <a class="bd-btn bd-btn-prev" href="https://beeenginejs.com/billydebug/style-css/">← style.css</a>
           <a class="bd-btn bd-btn-site" href="https://beeenginejs.com/billydebug/platform-2d/">Billy-Debug Home</a>
           <!-- Incolla qui l'URL WordPress della guida title.js -->
-          <a class="bd-btn bd-btn-next" href="">title.js →</a>
+          <a class="bd-btn bd-btn-next" href="https://beeenginejs.com/billydebug/title-js/">title.js →</a>
         </div>
         <div class="bd-cta-links">
           <a class="bd-btn bd-btn-play" href="https://antonioprosperi2-svg.github.io/Billy-Debug/" target="_blank"

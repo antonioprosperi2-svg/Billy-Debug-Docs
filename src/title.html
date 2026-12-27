@@ -586,7 +586,7 @@
         <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/index-html/">index.html</a>
         <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/style-css/">style.css</a>
         <!-- Incolla qui l'URL WordPress della guida main.js -->
-        <a class="bd-file-chip" href="">main.js</a>
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/main-js/">main.js</a>
         <span class="bd-file-chip is-current" aria-current="page">title.js</span>
         <span class="bd-file-chip is-soon">level.js</span>
         <span class="bd-file-chip is-soon">billy.js</span>
@@ -605,10 +605,12 @@
           e i controlli touch. Poi disegna la schermata e aspetta Play.</p>
         <p><code>main.js</code> registra la scena con <code>createTitle()</code> e apre sempre
           <code>title</code> all’avvio. Da lì questo file decide dove andare: al livello 01 se non hai ancora
-          finito un livello, alla mappa se hai già dei progressi.</p>
+          finito un livello, alla mappa se hai già dei progressi.
+        </p>
         <p>Il mute, il controllo delle immagini e il tasto Play usano funzioni di <code>level.js</code>.
           I progressi arrivano da <code>progress.js</code>. Quale scena aprire lo dice anche
-          <code>levels.js</code>.</p>
+          <code>levels.js</code>.
+        </p>
       </div>
       <p class="bd-note">Versione documentata: Billy Debug 0.1.46, costruito con BeeEngine 2.15.0. Il gioco è giocabile
         su PC e, in orizzontale, sul telefono.</p>
@@ -644,7 +646,8 @@ const BILLY_RIGHT = { x: 674.7, y: 295, size: 212.4, row: 3, col: 2 };</code></p
           dall’interfaccia. Se un’immagine opzionale manca, <code>uiReady()</code> la salta e il titolo
           resta comunque visibile.</p>
       </div>
-      <pre class="bd-code"><code>const titleImages = { ...files.title, play: files.ui.next };
+      <pre
+        class="bd-code"><code>const titleImages = { ...files.title, play: files.ui.next };
 game.scenes.add('title', createTitle(game, titleImages, files.billy, files.titleTrack, transition, touchControls));</code></pre>
       <p class="bd-caption">title.js non cerca i file da solo. Li riceve già pronti dalla scena di avvio.</p>
 
@@ -704,7 +707,8 @@ ctx.drawImage(images.play, PLAY.x - radius, PLAY.y - radius, radius * 2, radius 
       <div class="bd-prose">
         <p>Senza un livello di prova nell’indirizzo, <code>START_SCENE</code> vale <code>world-map</code>.
           Se non hai ancora completato un livello, Play salta la mappa e apre la prima scena di
-          <code>LEVELS</code>. Dopo il primo livello completato, Play apre la mappa.</p>
+          <code>LEVELS</code>. Dopo il primo livello completato, Play apre la mappa.
+        </p>
         <p>Con <code>?level=2</code> Play va dritto a quel livello. Se la scena scelta non esiste, perché
           il livello non si è caricato, il gioco apre la mappa: lì c’è il messaggio e si può riprovare.</p>
         <p>Il passaggio usa la dissolvenza nera di 400 millisecondi. Durante la dissolvenza il titolo non
@@ -725,7 +729,8 @@ transition.to(playScene(game), { duration: 400, color: '#000000' });</code></pre
       <div class="bd-prose">
         <p>I browser tengono l’audio chiuso fino al primo tasto o tocco. <code>title.js</code> aspetta
           <code>game.audio.unlocked</code> e solo allora avvia la musica del titolo, a volume
-          <code>0.5</code>. Così la traccia non resta in coda e non si sovrappone alla musica del livello.</p>
+          <code>0.5</code>. Così la traccia non resta in coda e non si sovrappone alla musica del livello.
+        </p>
         <p>La mappa riusa lo stesso volume: importa <code>TITLE_MUSIC_VOLUME</code> da questo file.
           Il mute si cambia con <code>M</code> o con il pulsante in alto a destra. La scelta resta
           salvata, come nel resto del gioco.</p>
@@ -733,7 +738,8 @@ transition.to(playScene(game), { duration: 400, color: '#000000' });</code></pre
       <pre class="bd-code"><code>export const TITLE_MUSIC_VOLUME = 0.5;
 
 if (game.audio && game.audio.unlocked) playMusic(game, musicTrack, TITLE_MUSIC_VOLUME);</code></pre>
-      <p class="bd-caption">La musica del titolo parte dopo il primo gesto del giocatore, non appena si apre la pagina.</p>
+      <p class="bd-caption">La musica del titolo parte dopo il primo gesto del giocatore, non appena si apre la pagina.
+      </p>
       <p class="bd-note">Per vedere il risultato apri la <a href="https://antonioprosperi2-svg.github.io/Billy-Debug/"
           target="_blank" rel="noopener">demo live</a>. Il codice completo è nel <a
           href="https://github.com/antonioprosperi2-svg/Billy-Debug" target="_blank" rel="noopener">repository
@@ -749,7 +755,8 @@ if (game.audio && game.audio.unlocked) playMusic(game, musicTrack, TITLE_MUSIC_V
           Quando si esce, <code>exit()</code> li rende di nuovo visibili per il livello.</p>
         <p>Il primo tocco sul gioco può nascondere le barre del browser: quella parte sta in
           <code>main.js</code> e in <code>style.css</code>. Qui conta solo che il titolo si possa
-          avviare con il dito, in orizzontale.</p>
+          avviare con il dito, in orizzontale.
+        </p>
       </div>
       <pre class="bd-code"><code>exit() {
   if (touchControls) touchControls.hidden = false;
@@ -765,7 +772,7 @@ if (game.audio && game.audio.unlocked) playMusic(game, musicTrack, TITLE_MUSIC_V
           scelta del livello. Intanto puoi tornare a <code>main.js</code> o alla home.</p>
         <div class="bd-pager">
           <!-- Incolla qui l'URL WordPress della guida main.js -->
-          <a class="bd-btn bd-btn-prev" href="">← main.js</a>
+          <a class="bd-btn bd-btn-prev" href="https://beeenginejs.com/billydebug/main-js/">← main.js</a>
           <a class="bd-btn bd-btn-site" href="https://beeenginejs.com/billydebug/platform-2d/">Billy-Debug Home</a>
         </div>
         <div class="bd-cta-links">

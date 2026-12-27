@@ -585,9 +585,9 @@
         <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/index-html/">index.html</a>
         <span class="bd-file-chip is-current" aria-current="page">style.css</span>
         <!-- Incolla qui l'URL WordPress della guida main.js -->
-        <a class="bd-file-chip" href="">main.js</a>
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/main-js/">main.js</a>
         <!-- Incolla qui l'URL WordPress della guida title.js -->
-        <a class="bd-file-chip" href="">title.js</a>
+        <a class="bd-file-chip" href="https://beeenginejs.com/billydebug/title-js/">title.js</a>
         <span class="bd-file-chip is-soon">level.js</span>
         <span class="bd-file-chip is-soon">billy.js</span>
         <span class="bd-file-chip is-soon">mappe</span>
@@ -606,10 +606,12 @@
         <p><code>index.html</code> collega questo foglio con
           <code>&lt;link rel="stylesheet" href="src/style.css"&gt;</code>. I nomi delle classi, come
           <code>.site-header</code>, <code>.stage</code> e <code>.rotate-hint</code>, devono restare uguali a quelli
-          scritti nell’HTML. Se una classe cambia solo da un lato, lo stile non trova più l’elemento.</p>
+          scritti nell’HTML. Se una classe cambia solo da un lato, lo stile non trova più l’elemento.
+        </p>
         <p><code>main.js</code> collabora con il CSS sul telefono: misura la finestra visibile e scrive le variabili
           <code>--view-w</code> e <code>--view-h</code>. Il CSS le usa per tenere il canvas dentro lo schermo quando le
-          barre del browser sono ancora visibili.</p>
+          barre del browser sono ancora visibili.
+        </p>
       </div>
       <p class="bd-note">Versione documentata: Billy Debug 0.1.31, costruito con BeeEngine 2.15.0. Il gioco è giocabile
         su PC e, in orizzontale, sul telefono.</p>
@@ -622,7 +624,8 @@
         <p>All’inizio del file ci sono le variabili del tema. <code>--bg</code> è lo sfondo quasi nero,
           <code>--ink</code> il testo chiaro, <code>--muted</code> il testo secondario, <code>--line</code> il verde dei
           bordi. <code>color-scheme: dark</code> dice al browser di usare controlli scuri, per esempio la barra di
-          scorrimento.</p>
+          scorrimento.
+        </p>
       </div>
       <pre class="bd-code"><code>:root {
   color-scheme: dark;
@@ -737,7 +740,8 @@ canvas:focus {
         <p><code>#status</code> copre tutto il palco mentre Billy carica. È un overlay centrato, con
           <code>position: absolute</code> e <code>inset: 0</code>. Quando <code>main.js</code> imposta
           <code>hidden</code>, la regola <code>#status[hidden]</code> lo nasconde davvero. Senza quella regola,
-          <code>display: flex</code> terrebbe il messaggio visibile anche dopo il caricamento.</p>
+          <code>display: flex</code> terrebbe il messaggio visibile anche dopo il caricamento.
+        </p>
       </div>
       <pre class="bd-code"><code>#status {
   position: absolute;
@@ -763,7 +767,8 @@ canvas:focus {
       <div class="bd-prose">
         <p>La sezione <code>.controls</code> è un pannello sotto il canvas. I paragrafi usano il colore attenuato. I
           tasti <code>kbd</code> sembrano piccoli pulsanti: bordo verde, fondo scuro, larghezza minima. Su PC questa
-          legenda resta visibile. In orizzontale sul telefono il CSS la nasconde, perché i comandi stanno sul canvas.</p>
+          legenda resta visibile. In orizzontale sul telefono il CSS la nasconde, perché i comandi stanno sul canvas.
+        </p>
       </div>
       <pre class="bd-code"><code>.controls {
   margin-top: 22px;
@@ -830,10 +835,12 @@ kbd {
         <p>In landscape su dispositivo touch, header, controlli e footer spariscono. Il body diventa
           <code>position: fixed</code> e si centra. Larghezza e altezza arrivano da <code>--view-w</code> e
           <code>--view-h</code>, scritte da <code>main.js</code> sulla base della finestra visibile. Se quelle
-          variabili mancano, il CSS usa <code>100%</code> e <code>100dvh</code>.</p>
+          variabili mancano, il CSS usa <code>100%</code> e <code>100dvh</code>.
+        </p>
         <p>Il palco mantiene il rapporto 16:9 e rispetta le aree sicure del notch con
           <code>env(safe-area-inset-*)</code>. Il canvas perde bordo e ombra, così il gioco arriva ai bordi utili
-          dello schermo. Il focus outline viene tolto: sul telefono il dito non ha bisogno di quel bordo.</p>
+          dello schermo. Il focus outline viene tolto: sul telefono il dito non ha bisogno di quel bordo.
+        </p>
       </div>
       <pre class="bd-code"><code>@media (pointer: coarse) and (orientation: landscape) {
   html,
